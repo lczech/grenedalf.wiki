@@ -18,6 +18,7 @@ The commands have the general structure:
 | Command  | Description |
 | ----------- | ----------- |
 | [citation](../wiki/Subcommand:-citation) | Print references to be cited when using grenedalf. |
+| [frequency](../wiki/Subcommand:-frequency) | Create a table with per-sample base counts and frequencies at each position in the genome. |
 | [license](../wiki/Subcommand:-license) | Show the license of grenedalf. |
 | [version](../wiki/Subcommand:-version) | Extended version information about grenedalf. |
 
