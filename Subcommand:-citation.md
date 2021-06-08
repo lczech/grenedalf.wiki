@@ -7,7 +7,7 @@ Usage: `grenedalf citation [options]`
 <table>
 <thead><tr><th colspan="2" align="left">Options</th></tr></thead>
 <tbody>
-<tr><td><code>keys</code></td><td> <code>TEXT:{Czech2021-grenedalf}=[] ...</code><br> Only print the citations for the given keys.</td></tr>
+<tr><td><code>keys</code></td><td> <code>TEXT:{Czech2021-grenedalf,Kofler2011-PoPoolation,Kofler2011-PoPoolation2}=[] ...</code><br> Only print the citations for the given keys.</td></tr>
 <tr><td><code>--format</code></td><td> <code>TEXT:{bibtex,markdown,both}=bibtex</code><br> Output format for citations.</td></tr>
 <tr><td><code>--all</code></td><td> Print all relevant citations used by commands in grenedalf.</td></tr>
 <tr><td><code>--list</code></td><td> List all available citation keys.</td></tr>
