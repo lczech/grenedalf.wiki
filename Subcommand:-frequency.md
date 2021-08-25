@@ -1,4 +1,4 @@
-Create a table with per-sample base counts and frequencies at each position in the genome.
+Create a table with per-sample and/or total base counts and frequencies at each position in the genome.
 
 Usage: `grenedalf frequency [options]`
 
@@ -25,10 +25,10 @@ Usage: `grenedalf frequency [options]`
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Settings</th></tr></thead>
 <tbody>
-<tr><td><code>--write-coverage</code></td><td> <code>Excludes: --write-all</code><br> If set, write a column 'COV' per sample containing the coverage (sum of REF and ALT) counts.</td></tr>
-<tr><td><code>--write-frequency</code></td><td> <code>Excludes: --write-all</code><br> If set, write a column 'FREQ' per sample containing the frequency, computed as REF/(REF+ALT) counts.</td></tr>
-<tr><td><code>--write-counts</code></td><td> <code>Excludes: --write-all</code><br> If set, write columns 'REF_CNT' and 'ALT_CNT' per sample containing the REF and ALT counts.</td></tr>
-<tr><td><code>--write-all</code></td><td> <code>Excludes: --write-coverage --write-frequency --write-counts</code><br> If set, write all the above columns (COV, FREQ, REF_CNT, ALT_CNT).</td></tr>
+<tr><td><code>--type</code></td><td> <code>TEXT:{samples,total,both}=both</code><br> Select which type of columns to output: Either per-sample counts and frequencies, or the total counts and frequencies across all samples, using the sum of the per-sample REF and ALT counts, or both (default).</td></tr>
+<tr><td><code>--no-coverage</code></td><td> If set, do not write the 'COV' columns (per sample and/or total), which contain the coverage (sum of REF and ALT) counts.</td></tr>
+<tr><td><code>--no-frequency</code></td><td> If set, do not write write the 'FREQ' columns (per sample and/or total), which contain the frequency, computed as REF/(REF+ALT) counts.</td></tr>
+<tr><td><code>--no-counts</code></td><td> If set, do not write the 'REF_CNT' and 'ALT_CNT' columns (per sample and/or total), which contain the REF and ALT counts.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Formatting</th></tr></thead>
