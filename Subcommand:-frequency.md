@@ -29,6 +29,7 @@ Usage: `grenedalf frequency [options]`
 <tr><td><code>--no-coverage</code></td><td> If set, do not write the 'COV' columns (per sample and/or total), which contain the coverage (sum of REF and ALT) counts.</td></tr>
 <tr><td><code>--no-frequency</code></td><td> If set, do not write write the 'FREQ' columns (per sample and/or total), which contain the frequency, computed as REF/(REF+ALT) counts.</td></tr>
 <tr><td><code>--no-counts</code></td><td> If set, do not write the 'REF_CNT' and 'ALT_CNT' columns (per sample and/or total), which contain the REF and ALT counts.</td></tr>
+<tr><td><code>--omit-invariants</code></td><td> If set, do not write rows that have no alternative counts. This is particularly useful for (m)pileup input, which otherwise produces an output row for each position.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Formatting</th></tr></thead>
