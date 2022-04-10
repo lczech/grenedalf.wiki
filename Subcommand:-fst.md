@@ -30,12 +30,7 @@ Usage: `grenedalf fst [options]`
 <tr><td><code>--vcf-file</code></td><td> <code>TEXT:FILE Excludes: --sam-file --pileup-file --sync-file</code><br> Path to a VCF file with per-sample <code>AD</code> (alleleic depth) fields. This assumes that the data that was used to create the VCF file was actually a pool of individuals (e.g., from pool sequencing) for each sample (column) of the VCF file. This expects that the VCF FORMAT field <code>AD</code> is given and contains the counts of the  reference and alternative base, which in this context can be interpreted as describing the allele frequencines of each pool of individuals.</td></tr>
 </tbody>
 <tr height=30px></tr>
-<thead><tr><th colspan="2" align="left"></th></tr></thead>
-<tbody>
-<tr><td><code></code></td><td> <code>UINT=4096</code><br> Size of the buffer block that is used for the multithreaded file parsing in the background. This option is an optimization feature that can be experiment with for larger datasets.</td></tr>
-</tbody>
-<tr height=30px></tr>
-<thead><tr><th colspan="2" align="left">General Input</th></tr></thead>
+<thead><tr><th colspan="2" align="left">Sample Names</th></tr></thead>
 <tbody>
 <tr><td><code>--sample-name-list</code></td><td> <code>TEXT Excludes: --sample-name-prefix</code><br> Some file types do not contain sample names, such as (m)pileup or sync files. For such file types, sample names can here be provided as either (1) a comma- or tab-separated list, or (2) as a file with one sample name per line, in the same order as samples are in the actual input file. We then use these names in the output and the <code>--filter-samples-include</code> and <code>--filter-samples-exclude</code> options. If not provided, we simply use numbers 1..n as sample names for these files types. Alternatively, use <code>--sample-name-prefix</code> to provide a prefix for this sample numbering.</td></tr>
 <tr><td><code>--sample-name-prefix</code></td><td> <code>TEXT Excludes: --sample-name-list</code><br> Some file types do not contain sample names, such as (m)pileup or sync files. For such file types, this prefix followed by indices 1..n can be used instead to provide unique names per sample that we use in the output and the <code>--filter-samples-include</code> and <code>--filter-samples-exclude</code> options. For example, use "Sample_" as a prefix. If not provided, we simply use numbers 1..n as sample names for these files types. Alternatively, use <code>--sample-name-list</code> to directly provide a list of sample names.</td></tr>
