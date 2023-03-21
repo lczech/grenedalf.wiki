@@ -137,25 +137,6 @@ Usage: `grenedalf diversity --window-type TEXT --pool-sizes TEXT [other options]
 <dt><code>--log-file</code></dt><dd><code>TEXT</code><br />Write all output to a log file, in addition to standard output to the terminal.</dd>
 </dl>
 
-note that relative theta pi and theta watterson are computed by using the whole window sizes.
-this is because its inconvenient to provide coverage information via our command line interface
-for formats that do not already support it, and so we opted at this point to not implement this.
-use the abs value to compute it on your own if needed, which however should only make a difference
-in low coverage data.
-
-for low coverage data or regions, this can underestimate...
-
-
-
-
- According to PoPoolation, this is computed using only the number of SNPs with sufficient
-     * coverage in the given window. This can for example be computed from BaseCountsFilterStats,
-     * by using `coverage_count = BaseCountsFilterStats::passed + BaseCountsFilterStats::not_snp`.
-     *
-     * Alternaively, using the whole window size might also we a way to compute a relative value.
-     * However, this might underestimate diversity in regions with low coverage, as then, we might
-     * have positions with no coverage, so that we do not compute a value there, but they are still
-     * used in the denominator here for computing the relative value.
 
 # Citation
 

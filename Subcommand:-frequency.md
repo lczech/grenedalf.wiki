@@ -122,9 +122,6 @@ Usage: `grenedalf frequency [options]`
 <dt><code>--log-file</code></dt><dd><code>TEXT</code><br />Write all output to a log file, in addition to standard output to the terminal.</dd>
 </dl>
 
-be aware that when reading a freq table and turning it into counts, we might not be able to tell what the ref or alt bases are, for example when using hafpipe input, which is just a freq. providing a ref genome can give the ref base, but not the alt, so then we assume that to be the transition base of the ref (A <-> G and C <-> T), which is kinda the most likely we can do without any further info.
-might want to implement alt base reading from a ref panel vcf in the future for that, but not sure how likely that use case is anyway...
-use --omit-... to not output those bases
 
 # Citation
 
