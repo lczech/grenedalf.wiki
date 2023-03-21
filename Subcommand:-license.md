@@ -7,7 +7,7 @@ Usage: `grenedalf license [options]`
 ## Options
 
 <dl>
-<dt><code>--full</code></dt><dd>If set, show the full license instead of the short boilerplate.</dd>
+<dt><code>--full</code></dt><dd><code>FLAG</code><br />If set, show the full license instead of the short boilerplate.</dd>
 </dl>
 
 ## Description

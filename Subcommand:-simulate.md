@@ -24,13 +24,13 @@ Usage: `grenedalf simulate --coverages TEXT --length UINT [other options]`
 <dt><code>--mutation-rate</code></dt><dd><code>FLOAT:(FLOAT in [0 - 1]) AND (POSITIVE)=1e-08 Excludes: --mutation-count</code><br />Mutation rate to simulate. This rate times the <code>--length</code> is used as the number of mutations to generate in total (which can alternatively be directly provided via <code>--mutation-count</code>).</dd>
 <dt><code>--mutation-count</code></dt><dd><code>UINT=0 Excludes: --mutation-rate</code><br />Number of mutations to simulate in total across the chromosome, spread across the <code>--length</code>.</dd>
 <dt><code>--length</code></dt><dd><code>UINT=0</code><br /><strong>Required.</strong> Total length of the chromosome to simulate. Mutations are spread across this length.</dd>
-<dt><code>--omit-invariant-positions</code></dt><dd>If set, only write the mutated positions in the output file. Note that these are not standard (m)pileup or sync files any more; still this option might be useful.</dd>
+<dt><code>--omit-invariant-positions</code></dt><dd><code>FLAG</code><br />If set, only write the mutated positions in the output file. Note that these are not standard (m)pileup or sync files any more; still this option might be useful.</dd>
 </dl>
 
 ## Pileup
 
 <dl>
-<dt><code>--with-quality-scores</code></dt><dd>If set, phred-scaled quality scores are written when simulating an (m)pileup file, using the <code>--min-phred-score</code> and <code>--max-phred-score</code> settings. Ignored otherwise.</dd>
+<dt><code>--with-quality-scores</code></dt><dd><code>FLAG</code><br />If set, phred-scaled quality scores are written when simulating an (m)pileup file, using the <code>--min-phred-score</code> and <code>--max-phred-score</code> settings. Ignored otherwise.</dd>
 <dt><code>--min-phred-score</code></dt><dd><code>UINT:UINT in [0 - 90]=10</code><br />Minimum phred score to use when simulating an (m)pileup file. Ignored otherwise.</dd>
 <dt><code>--max-phred-score</code></dt><dd><code>UINT:UINT in [0 - 90]=40</code><br />Maximum phred score to use when simulating an (m)pileup file. Ignored otherwise.</dd>
 </dl>
@@ -41,14 +41,14 @@ Usage: `grenedalf simulate --coverages TEXT --length UINT [other options]`
 <dt><code>--out-dir</code></dt><dd><code>TEXT=.</code><br />Directory to write files to</dd>
 <dt><code>--file-prefix</code></dt><dd><code>TEXT</code><br />File prefix for output files. Most grenedalf commands use the command name as the base name for file output. This option amends the base name, to distinguish runs with different data.</dd>
 <dt><code>--file-suffix</code></dt><dd><code>TEXT</code><br />File suffix for output files. Most grenedalf commands use the command name as the base name for file output. This option amends the base name, to distinguish runs with different data.</dd>
-<dt><code>--compress</code></dt><dd>If set, compress the output files using gzip. Output file extensions are automatically extended by <code>.gz</code>.</dd>
+<dt><code>--compress</code></dt><dd><code>FLAG</code><br />If set, compress the output files using gzip. Output file extensions are automatically extended by <code>.gz</code>.</dd>
 </dl>
 
 ## Global Options
 
 <dl>
-<dt><code>--allow-file-overwriting</code></dt><dd>Allow to overwrite existing output files instead of aborting the command.</dd>
-<dt><code>--verbose</code></dt><dd>Produce more verbose output.</dd>
+<dt><code>--allow-file-overwriting</code></dt><dd><code>FLAG</code><br />Allow to overwrite existing output files instead of aborting the command.</dd>
+<dt><code>--verbose</code></dt><dd><code>FLAG</code><br />Produce more verbose output.</dd>
 <dt><code>--threads</code></dt><dd><code>UINT</code><br />Number of threads to use for calculations. If not set, we guess a reasonable number of threads, by looking at the environmental variables (1) <code>OMP_NUM_THREADS</code> (OpenMP) and (2) <code>SLURM_CPUS_PER_TASK</code> (slurm), as well as (3) the hardware concurrency, taking hyperthreads into account, in the given order of precedence.</dd>
 <dt><code>--log-file</code></dt><dd><code>TEXT</code><br />Write all output to a log file, in addition to standard output to the terminal.</dd>
 </dl>

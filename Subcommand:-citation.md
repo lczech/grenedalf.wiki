@@ -9,8 +9,8 @@ Usage: `grenedalf citation [options]`
 <dl>
 <dt><code>keys</code></dt><dd><code>TEXT:{Czech2021-grenedalf,Kofler2011-PoPoolation,Kofler2011-PoPoolation2}=[] ...</code><br />Only print the citations for the given keys.</dd>
 <dt><code>--format</code></dt><dd><code>TEXT:{bibtex,markdown,both}=bibtex</code><br />Output format for citations.</dd>
-<dt><code>--all</code></dt><dd>Print all relevant citations used by commands in grenedalf.</dd>
-<dt><code>--list</code></dt><dd>List all available citation keys.</dd>
+<dt><code>--all</code></dt><dd><code>FLAG</code><br />Print all relevant citations used by commands in grenedalf.</dd>
+<dt><code>--list</code></dt><dd><code>FLAG</code><br />List all available citation keys.</dd>
 </dl>
 
 ## Description
