@@ -2,17 +2,16 @@ Print references to be cited when using grenedalf.
 
 Usage: `grenedalf citation [options]`
 
-## Options
+# Options
 
-<table>
-<thead><tr><th colspan="2" align="left">Options</th></tr></thead>
-<tbody>
-<tr><td><code>keys</code></td><td> <code>TEXT:{Czech2021-grenedalf,Kofler2011-PoPoolation,Kofler2011-PoPoolation2}=[] ...</code><br> Only print the citations for the given keys.</td></tr>
-<tr><td><code>--format</code></td><td> <code>TEXT:{bibtex,markdown,both}=bibtex</code><br> Output format for citations.</td></tr>
-<tr><td><code>--all</code></td><td> Print all relevant citations used by commands in grenedalf.</td></tr>
-<tr><td><code>--list</code></td><td> List all available citation keys.</td></tr>
-</tbody>
-</table>
+### Options
+
+<dl>
+<dt><code>keys</code> <code>TEXT:{Czech2021-grenedalf,Kofler2011-PoPoolation,Kofler2011-PoPoolation2}=[] ...</code><br></dt><dd>Only print the citations for the given keys.</dd>
+<dt><code>--format</code> <code>TEXT:{bibtex,markdown,both}=bibtex</code><br></dt><dd>Output format for citations.</dd>
+<dt><code>--all</code></dt><dd>Print all relevant citations used by commands in grenedalf.</dd>
+<dt><code>--list</code></dt><dd>List all available citation keys.</dd>
+</dl>
 
 ## Description
 

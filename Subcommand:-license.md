@@ -2,14 +2,13 @@ Show the license of grenedalf.
 
 Usage: `grenedalf license [options]`
 
-## Options
+# Options
 
-<table>
-<thead><tr><th colspan="2" align="left">Options</th></tr></thead>
-<tbody>
-<tr><td><code>--full</code></td><td> If set, show the full license instead of the short boilerplate.</td></tr>
-</tbody>
-</table>
+### Options
+
+<dl>
+<dt><code>--full</code></dt><dd>If set, show the full license instead of the short boilerplate.</dd>
+</dl>
 
 ## Description
 
