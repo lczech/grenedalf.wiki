@@ -1,5 +1,5 @@
 <style>
-code { white-space: nowrap; }
+  code { white-space: nowrap; }
 </style>
 
 Compute F_ST in windows or at individual positions along the genome.
