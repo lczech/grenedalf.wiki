@@ -1,3 +1,7 @@
+<style>
+code { white-space: nowrap; }
+</style>
+
 Extended version information about grenedalf.
 
 Usage: `grenedalf version`

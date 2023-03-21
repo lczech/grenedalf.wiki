@@ -1,3 +1,7 @@
+<style>
+code { white-space: nowrap; }
+</style>
+
 Create a PoPoolation2 sync file that lists per-sample base counts at each position in the genome.
 
 Usage: `grenedalf sync-file [options]`
@@ -7,143 +11,97 @@ Usage: `grenedalf sync-file [options]`
 ## Input SAM/BAM/CRAM
 
 <dl>
-<dt><code>--sam-path</code> &nbsp;&nbsp;&nbsp;<code>TEXT:PATH(existing)=[] ...</code><br></dt>
-<dd>List of sam/bam/cram files or directories to process. For directories, only files with the extension <code>.sam[.gz]|.bam|.cram</code> are processed. To input more than one file or directory, either separate them with spaces, or provide this option multiple times.</dd>
-<dt><code>--sam-min-map-qual</code> &nbsp;&nbsp;&nbsp;<code>UINT:UINT in [0 - 90]=0 Needs: --sam-path</code><br></dt>
-<dd>Minimum phred-scaled mapping quality score [0-90] for a read in sam/bam/cram files to be considered. Any read that is below the given value of mapping quality will be completely discarded, and its bases not taken into account. Default is 0, meaning no filtering by base quality.</dd>
-<dt><code>--sam-min-base-qual</code> &nbsp;&nbsp;&nbsp;<code>UINT:UINT in [0 - 90]=0 Needs: --sam-path</code><br></dt>
-<dd>Minimum phred-scaled quality score [0-90] for a base in sam/bam/cram files to be considered. Bases below this are ignored when computing allele frequencies. Default is 0, meaning no filtering by base quality.</dd>
-<dt><code>--sam-split-by-rg</code> &nbsp;&nbsp;&nbsp;<code>Needs: --sam-path</code><br></dt>
-<dd>Instead of considering the whole sam/bam/cram file as one large colletion of reads, use the <code>@RG</code> read group tag to split reads. Each read group is then considered a sample. Reads with an invalid (not in the header) read group tag or without a tag are ignored.</dd>
-<dt><code>--sam-flags-include-all</code> &nbsp;&nbsp;&nbsp;<code>Needs: --sam-path</code><br></dt>
-<dd>Only use reads with all bits in the given value present in the FLAG field of the read. This is equivalent to the <code>-f</code> / <code>--require-flags</code> setting in <code>samtools view</code>, and uses the same flag names and their corresponding binary values. The value can be specified in hex by beginning with <code>0x</code> (i.e., <code>/^0x[0-9A-F]+/</code>), in octal by beginning with <code>0</code> (i.e., <code>/^0[0-7]+/</code>), as a decimal number not beginning with '0', or as a comma-, plus-, space-, or vertiacal-bar-separated list of flag names as specified by samtools. We are more lenient in parsing flag names than <code>samtools</code>, and allow different capitalization and delimiteres such as dashes and underscores in the flag names as well.</dd>
-<dt><code>--sam-flags-include-any</code> &nbsp;&nbsp;&nbsp;<code>Needs: --sam-path</code><br></dt>
-<dd>Only use reads with any bits set in the given value present in the FLAG field of the read. This is equivalent to the <code>--rf</code> / <code>--incl-flags</code> / <code>--include-flags</code> setting in <code>samtools view</code>. See <code>--sam-flags-include-all</code> above for how to specify the value.</dd>
-<dt><code>--sam-flags-exclude-all</code> &nbsp;&nbsp;&nbsp;<code>Needs: --sam-path</code><br></dt>
-<dd>Do not use reads with all bits set in the given value present in the FLAG field of the read. This is equivalent to the <code>-G</code> setting in <code>samtools view</code>. See <code>--sam-flags-include-all</code> above for how to specify the value.</dd>
-<dt><code>--sam-flags-exclude-any</code> &nbsp;&nbsp;&nbsp;<code>Needs: --sam-path</code><br></dt>
-<dd>Do not use reads with any bits set in the given value present in the FLAG field of the read. This is equivalent to the <code>-F</code> / <code>--excl-flags</code> / <code>--exclude-flags</code> setting in <code>samtools view</code>. See <code>--sam-flags-include-all</code> above for how to specify the value.</dd>
+<dt><code>--sam-path</code></dt><dd><code>TEXT:PATH(existing)=[] ...</code><br>List of sam/bam/cram files or directories to process. For directories, only files with the extension <code>.sam[.gz]|.bam|.cram</code> are processed. To input more than one file or directory, either separate them with spaces, or provide this option multiple times.</dd>
+<dt><code>--sam-min-map-qual</code></dt><dd><code>UINT:UINT in [0 - 90]=0 Needs: --sam-path</code><br>Minimum phred-scaled mapping quality score [0-90] for a read in sam/bam/cram files to be considered. Any read that is below the given value of mapping quality will be completely discarded, and its bases not taken into account. Default is 0, meaning no filtering by base quality.</dd>
+<dt><code>--sam-min-base-qual</code></dt><dd><code>UINT:UINT in [0 - 90]=0 Needs: --sam-path</code><br>Minimum phred-scaled quality score [0-90] for a base in sam/bam/cram files to be considered. Bases below this are ignored when computing allele frequencies. Default is 0, meaning no filtering by base quality.</dd>
+<dt><code>--sam-split-by-rg</code></dt><dd><code>Needs: --sam-path</code><br>Instead of considering the whole sam/bam/cram file as one large colletion of reads, use the <code>@RG</code> read group tag to split reads. Each read group is then considered a sample. Reads with an invalid (not in the header) read group tag or without a tag are ignored.</dd>
+<dt><code>--sam-flags-include-all</code></dt><dd><code>Needs: --sam-path</code><br>Only use reads with all bits in the given value present in the FLAG field of the read. This is equivalent to the <code>-f</code> / <code>--require-flags</code> setting in <code>samtools view</code>, and uses the same flag names and their corresponding binary values. The value can be specified in hex by beginning with <code>0x</code> (i.e., <code>/^0x[0-9A-F]+/</code>), in octal by beginning with <code>0</code> (i.e., <code>/^0[0-7]+/</code>), as a decimal number not beginning with '0', or as a comma-, plus-, space-, or vertiacal-bar-separated list of flag names as specified by samtools. We are more lenient in parsing flag names than <code>samtools</code>, and allow different capitalization and delimiteres such as dashes and underscores in the flag names as well.</dd>
+<dt><code>--sam-flags-include-any</code></dt><dd><code>Needs: --sam-path</code><br>Only use reads with any bits set in the given value present in the FLAG field of the read. This is equivalent to the <code>--rf</code> / <code>--incl-flags</code> / <code>--include-flags</code> setting in <code>samtools view</code>. See <code>--sam-flags-include-all</code> above for how to specify the value.</dd>
+<dt><code>--sam-flags-exclude-all</code></dt><dd><code>Needs: --sam-path</code><br>Do not use reads with all bits set in the given value present in the FLAG field of the read. This is equivalent to the <code>-G</code> setting in <code>samtools view</code>. See <code>--sam-flags-include-all</code> above for how to specify the value.</dd>
+<dt><code>--sam-flags-exclude-any</code></dt><dd><code>Needs: --sam-path</code><br>Do not use reads with any bits set in the given value present in the FLAG field of the read. This is equivalent to the <code>-F</code> / <code>--excl-flags</code> / <code>--exclude-flags</code> setting in <code>samtools view</code>. See <code>--sam-flags-include-all</code> above for how to specify the value.</dd>
 </dl>
 
 ## Input (m)pileup
 
 <dl>
-<dt><code>--pileup-path</code> &nbsp;&nbsp;&nbsp;<code>TEXT:PATH(existing)=[] ...</code><br></dt>
-<dd>List of (m)pileup files or directories to process. For directories, only files with the extension <code>.(plp|mplp|pileup|mpileup)[.gz]</code> are processed. To input more than one file or directory, either separate them with spaces, or provide this option multiple times.</dd>
-<dt><code>--pileup-min-base-qual</code> &nbsp;&nbsp;&nbsp;<code>UINT:UINT in [0 - 90]=0 Needs: --pileup-path</code><br></dt>
-<dd>Minimum phred quality score [0-90] for a base in (m)pileup files to be considered. Bases below this are ignored when computing allele frequencies. Default is 0, meaning no filtering by phred quality score.</dd>
-<dt><code>--pileup-quality-encoding</code> &nbsp;&nbsp;&nbsp;<code>TEXT:{sanger,illumina-1.3,illumina-1.5,illumina-1.8,solexa}=sanger Needs: --pileup-path</code><br></dt>
-<dd>Encoding of the quality scores of the bases in (m)pileup files, when using <code>--pileup-min-base-qual</code>. Default is <code>"sanger"</code>, which seems to be the most common these days. Both <code>"sanger"</code> and <code>"illumina-1.8"</code> are identical and use an ASCII offset of 33, while <code>"illumina-1.3"</code> and <code>"illumina-1.5"</code> are identical with an ASCII offset of 64 (we provide different names for completeness). Lastly, <code>"solexa"</code> has an offset of 64, but uses a different equation (not phred score) for the encoding.</dd>
+<dt><code>--pileup-path</code></dt><dd><code>TEXT:PATH(existing)=[] ...</code><br>List of (m)pileup files or directories to process. For directories, only files with the extension <code>.(plp|mplp|pileup|mpileup)[.gz]</code> are processed. To input more than one file or directory, either separate them with spaces, or provide this option multiple times.</dd>
+<dt><code>--pileup-min-base-qual</code></dt><dd><code>UINT:UINT in [0 - 90]=0 Needs: --pileup-path</code><br>Minimum phred quality score [0-90] for a base in (m)pileup files to be considered. Bases below this are ignored when computing allele frequencies. Default is 0, meaning no filtering by phred quality score.</dd>
+<dt><code>--pileup-quality-encoding</code></dt><dd><code>TEXT:{sanger,illumina-1.3,illumina-1.5,illumina-1.8,solexa}=sanger Needs: --pileup-path</code><br>Encoding of the quality scores of the bases in (m)pileup files, when using <code>--pileup-min-base-qual</code>. Default is <code>"sanger"</code>, which seems to be the most common these days. Both <code>"sanger"</code> and <code>"illumina-1.8"</code> are identical and use an ASCII offset of 33, while <code>"illumina-1.3"</code> and <code>"illumina-1.5"</code> are identical with an ASCII offset of 64 (we provide different names for completeness). Lastly, <code>"solexa"</code> has an offset of 64, but uses a different equation (not phred score) for the encoding.</dd>
 </dl>
 
 ## Input sync
 
 <dl>
-<dt><code>--sync-path</code> &nbsp;&nbsp;&nbsp;<code>TEXT:PATH(existing)=[] ...</code><br></dt>
-<dd>List of sync (as specified by PoPoolation2) files or directories to process. For directories, only files with the extension <code>.sync[.gz]</code> are processed. To input more than one file or directory, either separate them with spaces, or provide this option multiple times.</dd>
+<dt><code>--sync-path</code></dt><dd><code>TEXT:PATH(existing)=[] ...</code><br>List of sync (as specified by PoPoolation2) files or directories to process. For directories, only files with the extension <code>.sync[.gz]</code> are processed. To input more than one file or directory, either separate them with spaces, or provide this option multiple times.</dd>
 </dl>
 
 ## Input VCF/BCF
 
 <dl>
-<dt><code>--vcf-path</code> &nbsp;&nbsp;&nbsp;<code>TEXT:PATH(existing)=[] ...</code><br></dt>
-<dd>List of vcf/bcf files or directories to process. For directories, only files with the extension <code>.vcf[.gz]|.bcf</code> are processed. To input more than one file or directory, either separate them with spaces, or provide this option multiple times. This expects that the input file has the per-sample VCF FORMAT field <code>AD</code> (alleleic depth) given, containing the counts of the reference and alternative base. This assumes that the data that was used to create the VCF file was actually a pool of individuals (e.g., from pool sequencing) for each sample (column) of the VCF file. We then interpret the <code>AD</code> field as the allele counts of each pool of individuals.</dd>
+<dt><code>--vcf-path</code></dt><dd><code>TEXT:PATH(existing)=[] ...</code><br>List of vcf/bcf files or directories to process. For directories, only files with the extension <code>.vcf[.gz]|.bcf</code> are processed. To input more than one file or directory, either separate them with spaces, or provide this option multiple times. This expects that the input file has the per-sample VCF FORMAT field <code>AD</code> (alleleic depth) given, containing the counts of the reference and alternative base. This assumes that the data that was used to create the VCF file was actually a pool of individuals (e.g., from pool sequencing) for each sample (column) of the VCF file. We then interpret the <code>AD</code> field as the allele counts of each pool of individuals.</dd>
 </dl>
 
 ## Input frequency table
 
 <dl>
-<dt><code>--frequency-table-path</code> &nbsp;&nbsp;&nbsp;<code>TEXT:PATH(existing)=[] ...</code><br></dt>
-<dd>List of frequency table files or directories to process. For directories, only files with the extension <code>.(csv|tsv)[.gz]</code> are processed. To input more than one file or directory, either separate them with spaces, or provide this option multiple times.</dd>
-<dt><code>--frequency-table-separator-char</code> &nbsp;&nbsp;&nbsp;<code>TEXT:{comma,tab,space,semicolon}=comma Needs: --frequency-table-path</code><br></dt>
-<dd>Separator char between fields of the frequency table input.</dd>
-<dt><code>--frequency-table-int-factor</code> &nbsp;&nbsp;&nbsp;<code>FLOAT:POSITIVE=0 Needs: --frequency-table-path</code><br></dt>
-<dd>For frequency table input that only contains allele frequencies, without any information on coverage, we need to transform those frequencies into counts for our internal processing. This number is multiplied by the frequency to obtain these pseudo-counts. By default, we use the largest number that is possible with our numerical types.</dd>
-<dt><code>--frequency-table-freq-is-ref</code> &nbsp;&nbsp;&nbsp;<code>Needs: --frequency-table-path</code><br></dt>
-<dd>For frequency table input that contains allele frequencies, we need to decide whether those frequencies represent the reference or the alternative allele. By default, we assume the latter, i.e., values are interpreted as alternative allele frequencies. Use this flag to instead interpret them as reference allele frequencies.</dd>
-<dt><code>--frequency-table-chr-column</code> &nbsp;&nbsp;&nbsp;<code>Needs: --frequency-table-path</code><br></dt>
-<dd>Specify the name of the chromosome column in the header, case sensitive. By default, we look for columns named "chromosome", "chrom", "chr", or "contig", case insensitive.</dd>
-<dt><code>--frequency-table-pos-column</code> &nbsp;&nbsp;&nbsp;<code>Needs: --frequency-table-path</code><br></dt>
-<dd>Specify the name of the position column in the header, case sensitive. By default, we look for columns named "position" or "pos", case insensitive.</dd>
-<dt><code>--frequency-table-ref-base-column</code> &nbsp;&nbsp;&nbsp;<code>Needs: --frequency-table-path</code><br></dt>
-<dd>Specify the name of the reference base column in the header, case sensitive. By default, we look for columns named "reference", "referencebase", "ref", or "refbase", case insensitive, and ignoring any extra punctuation marks.</dd>
-<dt><code>--frequency-table-alt-base-column</code> &nbsp;&nbsp;&nbsp;<code>Needs: --frequency-table-path</code><br></dt>
-<dd>Specify the name of the alternative base column in the header, case sensitive. By default, we look for columns named "alternative", "alternativebase", "alt", or "altbase", case insensitive, and ignoring any extra punctuation marks.</dd>
-<dt><code>--frequency-table-sample-ref-count-column</code> &nbsp;&nbsp;&nbsp;<code>Needs: --frequency-table-path</code><br></dt>
-<dd>Specify the exact prefix or suffix of the per-sample reference count columns in the header, case sensitive. By default, we look leniently for column names that combine any of "reference", "referencebase", "ref", or "refbase" with any of "counts", "count", "cnt", or "ct", case insensitive, and ignoring any extra punctuation marks, as a prefix or suffix, with the remainder of the column name used as the sample name. For example, "S1.ref_cnt" indicates the reference count column for sample "S1".</dd>
-<dt><code>--frequency-table-sample-alt-count-column</code> &nbsp;&nbsp;&nbsp;<code>Needs: --frequency-table-path</code><br></dt>
-<dd>Specify the exact prefix or suffix of the per-sample alternative count columns in the header, case sensitive. By default, we look leniently for column names that combine any of "alternative", "alternativebase", "alt", or "altbase" with any of "counts", "count", "cnt", or "ct", case insensitive, and ignoring any extra punctuation marks, as a prefix or suffix, with the remainder of the column name used as the sample name. For example, "S1.alt_cnt" indicates the alternative count column for sample "S1".</dd>
-<dt><code>--frequency-table-sample-freq-column</code> &nbsp;&nbsp;&nbsp;<code>Needs: --frequency-table-path</code><br></dt>
-<dd>Specify the exact prefix or suffix of the per-sample frequency columns in the header, case sensitive. By default, we look for column names having "frequency", "freq", "maf", "af", or "allelefrequency", case insensitive, and ignoring any extra punctuation marks, as a prefix or suffix, with the remainder of the column name used as the sample name. For example, "S1.freq" indicates the frequency column for sample "S1". Note that when the input data contains frequencies, but no reference or alternative base columns, such as HAF-pipe output tables, we cannot know the bases, and will hence guess. To properly set the reference bases, consider providing the <code>--reference-genome-file</code> option.</dd>
-<dt><code>--frequency-table-sample-cov-column</code> &nbsp;&nbsp;&nbsp;<code>Needs: --frequency-table-path</code><br></dt>
-<dd>Specify the exact prefix or suffix of the per-sample coverage (i.e., depth) columns in the header, case sensitive. By default, we look for column names having "coverage", "cov", "depth", or "ad", case insensitive, and ignoring any extra punctuation marks, as a prefix or suffix, with the remainder of the column name used as the sample name. For example, "S1.cov" indicates the coverage column for sample "S1".</dd>
+<dt><code>--frequency-table-path</code></dt><dd><code>TEXT:PATH(existing)=[] ...</code><br>List of frequency table files or directories to process. For directories, only files with the extension <code>.(csv|tsv)[.gz]</code> are processed. To input more than one file or directory, either separate them with spaces, or provide this option multiple times.</dd>
+<dt><code>--frequency-table-separator-char</code></dt><dd><code>TEXT:{comma,tab,space,semicolon}=comma Needs: --frequency-table-path</code><br>Separator char between fields of the frequency table input.</dd>
+<dt><code>--frequency-table-int-factor</code></dt><dd><code>FLOAT:POSITIVE=0 Needs: --frequency-table-path</code><br>For frequency table input that only contains allele frequencies, without any information on coverage, we need to transform those frequencies into counts for our internal processing. This number is multiplied by the frequency to obtain these pseudo-counts. By default, we use the largest number that is possible with our numerical types.</dd>
+<dt><code>--frequency-table-freq-is-ref</code></dt><dd><code>Needs: --frequency-table-path</code><br>For frequency table input that contains allele frequencies, we need to decide whether those frequencies represent the reference or the alternative allele. By default, we assume the latter, i.e., values are interpreted as alternative allele frequencies. Use this flag to instead interpret them as reference allele frequencies.</dd>
+<dt><code>--frequency-table-chr-column</code></dt><dd><code>Needs: --frequency-table-path</code><br>Specify the name of the chromosome column in the header, case sensitive. By default, we look for columns named "chromosome", "chrom", "chr", or "contig", case insensitive.</dd>
+<dt><code>--frequency-table-pos-column</code></dt><dd><code>Needs: --frequency-table-path</code><br>Specify the name of the position column in the header, case sensitive. By default, we look for columns named "position" or "pos", case insensitive.</dd>
+<dt><code>--frequency-table-ref-base-column</code></dt><dd><code>Needs: --frequency-table-path</code><br>Specify the name of the reference base column in the header, case sensitive. By default, we look for columns named "reference", "referencebase", "ref", or "refbase", case insensitive, and ignoring any extra punctuation marks.</dd>
+<dt><code>--frequency-table-alt-base-column</code></dt><dd><code>Needs: --frequency-table-path</code><br>Specify the name of the alternative base column in the header, case sensitive. By default, we look for columns named "alternative", "alternativebase", "alt", or "altbase", case insensitive, and ignoring any extra punctuation marks.</dd>
+<dt><code>--frequency-table-sample-ref-count-column</code></dt><dd><code>Needs: --frequency-table-path</code><br>Specify the exact prefix or suffix of the per-sample reference count columns in the header, case sensitive. By default, we look leniently for column names that combine any of "reference", "referencebase", "ref", or "refbase" with any of "counts", "count", "cnt", or "ct", case insensitive, and ignoring any extra punctuation marks, as a prefix or suffix, with the remainder of the column name used as the sample name. For example, "S1.ref_cnt" indicates the reference count column for sample "S1".</dd>
+<dt><code>--frequency-table-sample-alt-count-column</code></dt><dd><code>Needs: --frequency-table-path</code><br>Specify the exact prefix or suffix of the per-sample alternative count columns in the header, case sensitive. By default, we look leniently for column names that combine any of "alternative", "alternativebase", "alt", or "altbase" with any of "counts", "count", "cnt", or "ct", case insensitive, and ignoring any extra punctuation marks, as a prefix or suffix, with the remainder of the column name used as the sample name. For example, "S1.alt_cnt" indicates the alternative count column for sample "S1".</dd>
+<dt><code>--frequency-table-sample-freq-column</code></dt><dd><code>Needs: --frequency-table-path</code><br>Specify the exact prefix or suffix of the per-sample frequency columns in the header, case sensitive. By default, we look for column names having "frequency", "freq", "maf", "af", or "allelefrequency", case insensitive, and ignoring any extra punctuation marks, as a prefix or suffix, with the remainder of the column name used as the sample name. For example, "S1.freq" indicates the frequency column for sample "S1". Note that when the input data contains frequencies, but no reference or alternative base columns, such as HAF-pipe output tables, we cannot know the bases, and will hence guess. To properly set the reference bases, consider providing the <code>--reference-genome-file</code> option.</dd>
+<dt><code>--frequency-table-sample-cov-column</code></dt><dd><code>Needs: --frequency-table-path</code><br>Specify the exact prefix or suffix of the per-sample coverage (i.e., depth) columns in the header, case sensitive. By default, we look for column names having "coverage", "cov", "depth", or "ad", case insensitive, and ignoring any extra punctuation marks, as a prefix or suffix, with the remainder of the column name used as the sample name. For example, "S1.cov" indicates the coverage column for sample "S1".</dd>
 </dl>
 
 ## Input Settings
 
 <dl>
-<dt><code>--multi-file-locus-set</code> &nbsp;&nbsp;&nbsp;<code>TEXT:{union,intersection}=union</code><br></dt>
-<dd>When multiple input files are provided, select whether the union of all their loci is used, or their intersection. For their union, input files that do not have data at a particular locus are considered to have zero counts at every base at that locus. Note that we allow to use multiple input files even with different file types.</dd>
-<dt><code>--reference-genome-file</code> &nbsp;&nbsp;&nbsp;<code>TEXT:FILE</code><br></dt>
-<dd>Provide a reference genome in fasta format. This allows to correctly assign the reference bases in file formats that do not store them, and serves as an integrity check in those that do.</dd>
+<dt><code>--multi-file-locus-set</code></dt><dd><code>TEXT:{union,intersection}=union</code><br>When multiple input files are provided, select whether the union of all their loci is used, or their intersection. For their union, input files that do not have data at a particular locus are considered to have zero counts at every base at that locus. Note that we allow to use multiple input files even with different file types.</dd>
+<dt><code>--reference-genome-file</code></dt><dd><code>TEXT:FILE</code><br>Provide a reference genome in fasta format. This allows to correctly assign the reference bases in file formats that do not store them, and serves as an integrity check in those that do.</dd>
 </dl>
 
 ## Sample Names and Filters
 
 <dl>
-<dt><code>--sample-name-list</code> &nbsp;&nbsp;&nbsp;<code>TEXT Excludes: --sample-name-prefix</code><br></dt>
-<dd>Some file types do not contain sample names, such as (m)pileup or sync files. For such file types, sample names can here be provided as either (1) a comma- or tab-separated list, or (2) as a file with one sample name per line, in the same order as samples are in the actual input file. We then use these names in the output and the <code>--filter-samples-include</code> and <code>--filter-samples-exclude</code> options. If not provided, we simply use numbers 1..n as sample names for these files types. Note that this option can only be used if a single file is given as input. Alternatively, use <code>--sample-name-prefix</code> to provide a prefix for this sample numbering.</dd>
-<dt><code>--sample-name-prefix</code> &nbsp;&nbsp;&nbsp;<code>TEXT Excludes: --sample-name-list</code><br></dt>
-<dd>Some file types do not contain sample names, such as (m)pileup or sync files. For such file types, this prefix followed by indices 1..n can be used instead to provide unique names per sample that we use in the output and the <code>--filter-samples-include</code> and <code>--filter-samples-exclude</code> options. For example, use "Sample_" as a prefix. If not provided, we simply use numbers 1..n as sample names for these files types. This prefix also works if multiple files are given as input. Alternatively, use <code>--sample-name-list</code> to directly provide a list of sample names.</dd>
-<dt><code>--filter-samples-include</code> &nbsp;&nbsp;&nbsp;<code>TEXT Excludes: --filter-samples-exclude</code><br></dt>
-<dd>Sample names to include (all other samples are excluded); either (1) a comma- or tab-separated list, or (2) a file with one sample name per line. If no sample filter is provided, all samples in the input file are used. The option considers <code>--sample-name-list</code> or <code>--sample-name-prefix</code> for file types that do not contain sample names. Note that this option can only be used if a single file is given as input.</dd>
-<dt><code>--filter-samples-exclude</code> &nbsp;&nbsp;&nbsp;<code>TEXT Excludes: --filter-samples-include</code><br></dt>
-<dd>Sample names to exclude (all other samples are included); either (1) a comma- or tab-separated list, or (2) a file with one sample name per line. If no sample filter is provided, all samples in the input file are used. The option considers <code>--sample-name-list</code> or <code>--sample-name-prefix</code> for file types that do not contain sample names. Note that this option can only be used if a single file is given as input.</dd>
+<dt><code>--sample-name-list</code></dt><dd><code>TEXT Excludes: --sample-name-prefix</code><br>Some file types do not contain sample names, such as (m)pileup or sync files. For such file types, sample names can here be provided as either (1) a comma- or tab-separated list, or (2) as a file with one sample name per line, in the same order as samples are in the actual input file. We then use these names in the output and the <code>--filter-samples-include</code> and <code>--filter-samples-exclude</code> options. If not provided, we simply use numbers 1..n as sample names for these files types. Note that this option can only be used if a single file is given as input. Alternatively, use <code>--sample-name-prefix</code> to provide a prefix for this sample numbering.</dd>
+<dt><code>--sample-name-prefix</code></dt><dd><code>TEXT Excludes: --sample-name-list</code><br>Some file types do not contain sample names, such as (m)pileup or sync files. For such file types, this prefix followed by indices 1..n can be used instead to provide unique names per sample that we use in the output and the <code>--filter-samples-include</code> and <code>--filter-samples-exclude</code> options. For example, use "Sample_" as a prefix. If not provided, we simply use numbers 1..n as sample names for these files types. This prefix also works if multiple files are given as input. Alternatively, use <code>--sample-name-list</code> to directly provide a list of sample names.</dd>
+<dt><code>--filter-samples-include</code></dt><dd><code>TEXT Excludes: --filter-samples-exclude</code><br>Sample names to include (all other samples are excluded); either (1) a comma- or tab-separated list, or (2) a file with one sample name per line. If no sample filter is provided, all samples in the input file are used. The option considers <code>--sample-name-list</code> or <code>--sample-name-prefix</code> for file types that do not contain sample names. Note that this option can only be used if a single file is given as input.</dd>
+<dt><code>--filter-samples-exclude</code></dt><dd><code>TEXT Excludes: --filter-samples-include</code><br>Sample names to exclude (all other samples are included); either (1) a comma- or tab-separated list, or (2) a file with one sample name per line. If no sample filter is provided, all samples in the input file are used. The option considers <code>--sample-name-list</code> or <code>--sample-name-prefix</code> for file types that do not contain sample names. Note that this option can only be used if a single file is given as input.</dd>
 </dl>
 
 ## Region Filters
 
 <dl>
-<dt><code>--filter-region</code> &nbsp;&nbsp;&nbsp;<code>TEXT=[] ...</code><br></dt>
-<dd>Genomic region to filter for, in the format "chr" (for whole chromosomes), "chr:position", "chr:start-end", or "chr:start..end". Positions are 1-based and inclusive (closed intervals). The option can be provided multiple times, see also <code>--filter-region-set</code>.</dd>
-<dt><code>--filter-region-list</code> &nbsp;&nbsp;&nbsp;<code>TEXT:FILE=[] ...</code><br></dt>
-<dd>Genomic regions to filter for, as a file with one region per line, either in the format "chr" (for whole chromosomes), "chr:position", "chr:start-end", "chr:start..end", or tab- or space-delimited "chr position" or "chr start end". Positions are 1-based and inclusive (closed intervals). The option can be provided multiple times, see also <code>--filter-region-set</code>.</dd>
-<dt><code>--filter-region-bed</code> &nbsp;&nbsp;&nbsp;<code>TEXT:FILE=[] ...</code><br></dt>
-<dd>Genomic regions to filter for, as a BED file. This only uses the chromosome, as well as start and end information per line, and ignores everything else in the file. Note that BED uses 0-based positions, and a half-open <code>[)</code> interval for the end position; simply using columns extracted from other file formats (such as vcf or gff) will not work. The option can be provided multiple times, see also <code>--filter-region-set</code>.</dd>
-<dt><code>--filter-region-gff</code> &nbsp;&nbsp;&nbsp;<code>TEXT:FILE=[] ...</code><br></dt>
-<dd>Genomic regions to filter for, as a GFF2/GFF3/GTF file. This only uses the chromosome, as well as start and end information per line, and ignores everything else in the file. The option can be provided multiple times, see also <code>--filter-region-set</code>.</dd>
-<dt><code>--filter-region-map-bim</code> &nbsp;&nbsp;&nbsp;<code>TEXT:FILE=[] ...</code><br></dt>
-<dd>Genomic regions to filter for, as a MAP or BIM file as used in PLINK. This only uses the chromosome and coordinate per line, and ignores everything else in the file. The option can be provided multiple times, see also <code>--filter-region-set</code>.</dd>
-<dt><code>--filter-region-vcf</code> &nbsp;&nbsp;&nbsp;<code>TEXT:FILE=[] ...</code><br></dt>
-<dd>Genomic regions to filter for, as a VCF/BCF file (such as a known-variants file). This only uses the chromosome and position per line, and ignores everything else in the file. The option can be provided multiple times, see also <code>--filter-region-set</code>.</dd>
-<dt><code>--filter-region-set</code> &nbsp;&nbsp;&nbsp;<code>TEXT:{union,intersection}=union</code><br></dt>
-<dd>If multiple genomic region filters are set, decide on how to combine the loci of these filters.</dd>
+<dt><code>--filter-region</code></dt><dd><code>TEXT=[] ...</code><br>Genomic region to filter for, in the format "chr" (for whole chromosomes), "chr:position", "chr:start-end", or "chr:start..end". Positions are 1-based and inclusive (closed intervals). The option can be provided multiple times, see also <code>--filter-region-set</code>.</dd>
+<dt><code>--filter-region-list</code></dt><dd><code>TEXT:FILE=[] ...</code><br>Genomic regions to filter for, as a file with one region per line, either in the format "chr" (for whole chromosomes), "chr:position", "chr:start-end", "chr:start..end", or tab- or space-delimited "chr position" or "chr start end". Positions are 1-based and inclusive (closed intervals). The option can be provided multiple times, see also <code>--filter-region-set</code>.</dd>
+<dt><code>--filter-region-bed</code></dt><dd><code>TEXT:FILE=[] ...</code><br>Genomic regions to filter for, as a BED file. This only uses the chromosome, as well as start and end information per line, and ignores everything else in the file. Note that BED uses 0-based positions, and a half-open <code>[)</code> interval for the end position; simply using columns extracted from other file formats (such as vcf or gff) will not work. The option can be provided multiple times, see also <code>--filter-region-set</code>.</dd>
+<dt><code>--filter-region-gff</code></dt><dd><code>TEXT:FILE=[] ...</code><br>Genomic regions to filter for, as a GFF2/GFF3/GTF file. This only uses the chromosome, as well as start and end information per line, and ignores everything else in the file. The option can be provided multiple times, see also <code>--filter-region-set</code>.</dd>
+<dt><code>--filter-region-map-bim</code></dt><dd><code>TEXT:FILE=[] ...</code><br>Genomic regions to filter for, as a MAP or BIM file as used in PLINK. This only uses the chromosome and coordinate per line, and ignores everything else in the file. The option can be provided multiple times, see also <code>--filter-region-set</code>.</dd>
+<dt><code>--filter-region-vcf</code></dt><dd><code>TEXT:FILE=[] ...</code><br>Genomic regions to filter for, as a VCF/BCF file (such as a known-variants file). This only uses the chromosome and position per line, and ignores everything else in the file. The option can be provided multiple times, see also <code>--filter-region-set</code>.</dd>
+<dt><code>--filter-region-set</code></dt><dd><code>TEXT:{union,intersection}=union</code><br>If multiple genomic region filters are set, decide on how to combine the loci of these filters.</dd>
 </dl>
 
 ## Output
 
 <dl>
-<dt><code>--out-dir</code> &nbsp;&nbsp;&nbsp;<code>TEXT=.</code><br></dt>
-<dd>Directory to write files to</dd>
-<dt><code>--file-prefix</code> &nbsp;&nbsp;&nbsp;<code>TEXT</code><br></dt>
-<dd>File prefix for output files. Most grenedalf commands use the command name as the base name for file output. This option amends the base name, to distinguish runs with different data.</dd>
-<dt><code>--file-suffix</code> &nbsp;&nbsp;&nbsp;<code>TEXT</code><br></dt>
-<dd>File suffix for output files. Most grenedalf commands use the command name as the base name for file output. This option amends the base name, to distinguish runs with different data.</dd>
-<dt><code>--compress</code></dt>
-<dd>If set, compress the output files using gzip. Output file extensions are automatically extended by <code>.gz</code>.</dd>
+<dt><code>--out-dir</code></dt><dd><code>TEXT=.</code><br>Directory to write files to</dd>
+<dt><code>--file-prefix</code></dt><dd><code>TEXT</code><br>File prefix for output files. Most grenedalf commands use the command name as the base name for file output. This option amends the base name, to distinguish runs with different data.</dd>
+<dt><code>--file-suffix</code></dt><dd><code>TEXT</code><br>File suffix for output files. Most grenedalf commands use the command name as the base name for file output. This option amends the base name, to distinguish runs with different data.</dd>
+<dt><code>--compress</code></dt><dd>If set, compress the output files using gzip. Output file extensions are automatically extended by <code>.gz</code>.</dd>
 </dl>
 
 ## Global Options
 
 <dl>
-<dt><code>--allow-file-overwriting</code></dt>
-<dd>Allow to overwrite existing output files instead of aborting the command.</dd>
-<dt><code>--verbose</code></dt>
-<dd>Produce more verbose output.</dd>
-<dt><code>--threads</code> &nbsp;&nbsp;&nbsp;<code>UINT</code><br></dt>
-<dd>Number of threads to use for calculations. If not set, we guess a reasonable number of threads, by looking at the environmental variables (1) <code>OMP_NUM_THREADS</code> (OpenMP) and (2) <code>SLURM_CPUS_PER_TASK</code> (slurm), as well as (3) the hardware concurrency, taking hyperthreads into account, in the given order of precedence.</dd>
-<dt><code>--log-file</code> &nbsp;&nbsp;&nbsp;<code>TEXT</code><br></dt>
-<dd>Write all output to a log file, in addition to standard output to the terminal.</dd>
+<dt><code>--allow-file-overwriting</code></dt><dd>Allow to overwrite existing output files instead of aborting the command.</dd>
+<dt><code>--verbose</code></dt><dd>Produce more verbose output.</dd>
+<dt><code>--threads</code></dt><dd><code>UINT</code><br>Number of threads to use for calculations. If not set, we guess a reasonable number of threads, by looking at the environmental variables (1) <code>OMP_NUM_THREADS</code> (OpenMP) and (2) <code>SLURM_CPUS_PER_TASK</code> (slurm), as well as (3) the hardware concurrency, taking hyperthreads into account, in the given order of precedence.</dd>
+<dt><code>--log-file</code></dt><dd><code>TEXT</code><br>Write all output to a log file, in addition to standard output to the terminal.</dd>
 </dl>
 
 
