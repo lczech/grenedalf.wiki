@@ -1,6 +1,3 @@
-<style>
-</style>
-
 Extended version information about grenedalf.
 
 Usage: `grenedalf version`
