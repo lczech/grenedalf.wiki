@@ -1,7 +1,3 @@
-<style>
-code { white-space: nowrap; }
-</style>
-
 Show the license of grenedalf.
 
 Usage: `grenedalf license [options]`
