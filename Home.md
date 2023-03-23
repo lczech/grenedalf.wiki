@@ -21,7 +21,7 @@ The commands have the general structure:
 | [citation](../wiki/Subcommand:-citation) | Print references to be cited when using grenedalf. |
 | [diversity](../wiki/Subcommand:-diversity) | Compute the pool-sequencing corrected diversity measures Theta Pi, Theta Watterson, and Tajima's D, following the PoPoolation approach, for each sample, in windows along the genome. |
 | [frequency](../wiki/Subcommand:-frequency) | Create a table with per-sample and/or total base counts and/or frequencies at positions in the genome. |
-| [fst](../wiki/Subcommand:-fst) | Compute F_ST in windows or at individual positions along the genome. |
+| [fst](../wiki/Subcommand:-fst) | Compute FST in windows or at individual positions along the genome. |
 | [license](../wiki/Subcommand:-license) | Show the license of grenedalf. |
 | [simulate](../wiki/Subcommand:-simulate) | Create a file with simulated random frequency data. |
 | [sync-file](../wiki/Subcommand:-sync-file) | Create a PoPoolation2 sync file that lists per-sample base counts at each position in the genome. |
