@@ -1,6 +1,13 @@
-Compute FST in windows or at individual positions along the genome.
+**Synopsis:** Compute FST in windows or at individual positions along the genome.
 
-Usage: `grenedalf fst --window-type TEXT --method TEXT [other options]`
+**Usage:** `grenedalf fst [options]`
+
+**Required options:**
+
+  * `--window-type`
+  * `--method`
+
+Documentation for grenedalf v0.2.0-beta
 
 # Options
 
@@ -100,7 +107,7 @@ Usage: `grenedalf fst --window-type TEXT --method TEXT [other options]`
 ## Settings
 
 <dl>
-<dt><code>--method</code></dt><dd><code>TEXT:{unbiased-nei,unbiased-hudson,kofler,karlsson}</code><br /><strong>Required.</strong> FST method to use for the computation, either the unbiased pool-sequencing statistic (in two variants, following the definition of Nei, and the definition of Hudson et al), the statistic by Kofler et al of PoPoolation2, or the asymptotically unbiased estimator of Karlsson et al (which is also implemented in PoPoolation2).</dd>
+<dt><code>--method</code></dt><dd><code>TEXT:{unbiased-nei,unbiased-hudson,kofler,karlsson}</code><br /><strong>Required.</strong> FST method to use for the computation.<br />(1) The unbiased pool-sequencing statistic (in two variants, following the definition of Nei, and the definition of Hudson et al),<br />(2) the statistic by Kofler et al of PoPoolation2, or <br />(3) the asymptotically unbiased estimator of Karlsson et al (which is also implemented in PoPoolation2). <br />All except for the Karlsson method also require <code>--pool-sizes</code> to be provided.</dd>
 <dt><code>--pool-sizes</code></dt><dd><code>TEXT</code><br />Pool sizes for all samples that are used (not filtered out). Either <br />(1) a single pool size that is used for all samples, <br />(2) a comma- or tab-separated list of pool sizes in the same order as the samples in the input file (including samples that will be filtered out), <br />(3) a path to a file with one pool size per line, in the same order as the samples in the input file (that is, same as (2), but in a file instead of on the command line), or <br />(4) a path to a file that contains a comma- or tab-separated list of sample names and pool sizes, with one name/size pair per line, in any order of lines.</dd>
 <dt><code>--omit-na-windows</code></dt><dd><code>FLAG</code><br />Do not output windows where all values are n/a (e.g., without any SNPs). This is particularly relevant with small window sizes (or individual positions), in order to not produce output for invariant positions in the genome.</dd>
 <dt><code>--comparand</code></dt><dd><code>TEXT Excludes: --comparand-list</code><br />By default, FST between all pairs of samples (that are not filtered) is computed. If this option is given a sample name however, only the pairwise FST between that sample and all others (that are not filtered) is computed.</dd>

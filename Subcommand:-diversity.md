@@ -1,6 +1,13 @@
-Compute the pool-sequencing corrected diversity measures Theta Pi, Theta Watterson, and Tajima's D, following the PoPoolation approach, for each sample, in windows along the genome.
+**Synopsis:** Compute the pool-sequencing corrected diversity measures Theta Pi, Theta Watterson, and Tajima's D, following the PoPoolation approach, for each sample, in windows along the genome.
 
-Usage: `grenedalf diversity --window-type TEXT --pool-sizes TEXT [other options]`
+**Usage:** `grenedalf diversity [options]`
+
+**Required options:**
+
+  * `--window-type`
+  * `--pool-sizes`
+
+Documentation for grenedalf v0.2.0-beta
 
 # Options
 

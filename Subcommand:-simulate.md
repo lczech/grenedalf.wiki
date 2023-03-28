@@ -1,6 +1,13 @@
-Create a file with simulated random frequency data.
+**Synopsis:** Create a file with simulated random frequency data.
 
-Usage: `grenedalf simulate --coverages TEXT --length UINT [other options]`
+**Usage:** `grenedalf simulate [options]`
+
+**Required options:**
+
+  * `--coverages`
+  * `--length`
+
+Documentation for grenedalf v0.2.0-beta
 
 # Options
 

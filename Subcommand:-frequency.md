@@ -1,6 +1,8 @@
-Create a table with per-sample and/or total base counts and/or frequencies at positions in the genome.
+**Synopsis:** Create a table with per-sample and/or total base counts and/or frequencies at positions in the genome.
 
-Usage: `grenedalf frequency [options]`
+**Usage:** `grenedalf frequency [options]`
+
+Documentation for grenedalf v0.2.0-beta
 
 # Options
 

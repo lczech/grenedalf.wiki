@@ -1,6 +1,12 @@
-Create a per-window heatmap of the allele frequency spectrum along the genome.
+**Synopsis:** Create a per-window heatmap of the allele frequency spectrum along the genome.
 
-Usage: `grenedalf afs-heatmap --window-type TEXT [other options]`
+**Usage:** `grenedalf afs-heatmap [options]`
+
+**Required options:**
+
+  * `--window-type`
+
+Documentation for grenedalf v0.2.0-beta
 
 # Options
 

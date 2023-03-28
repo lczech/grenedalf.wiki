@@ -1,6 +1,8 @@
-Create a PoPoolation2 sync file that lists per-sample base counts at each position in the genome.
+**Synopsis:** Create a PoPoolation2 sync file that lists per-sample base counts at each position in the genome.
 
-Usage: `grenedalf sync-file [options]`
+**Usage:** `grenedalf sync-file [options]`
+
+Documentation for grenedalf v0.2.0-beta
 
 # Options
 

@@ -1,17 +1,10 @@
-Print references to be cited when using grenedalf.
+**Synopsis:** Print references to be cited when using grenedalf.
 
-Usage: `grenedalf citation [options]`
+**Usage:** `grenedalf citation [options]`
 
-# Options
+Documentation for grenedalf v0.2.0-beta
 
-## Options
-
-<dl>
-<dt><code>keys</code></dt><dd><code>TEXT:{Czech2021-grenedalf,Kofler2011-PoPoolation,Kofler2011-PoPoolation2}=[] ...</code><br />Only print the citations for the given keys.</dd>
-<dt><code>--format</code></dt><dd><code>TEXT:{bibtex,markdown,both}=bibtex</code><br />Output format for citations.</dd>
-<dt><code>--all</code></dt><dd><code>FLAG</code><br />Print all relevant citations used by commands in grenedalf.</dd>
-<dt><code>--list</code></dt><dd><code>FLAG</code><br />List all available citation keys.</dd>
-</dl>
+# Description
 
 ## Description
 
@@ -24,3 +17,14 @@ It can however also be used to print other references used by commands in grened
 The `--list` flag prints a list of all available citation keys.
 Furthermore, the `--all` flag prints out all available references that are used in grenedalf commands.
 Using the `--format` option, the output format can be chosen as needed.
+# Options
+
+## Options
+
+<dl>
+<dt><code>keys</code></dt><dd><code>TEXT:{Czech2021-grenedalf,Kofler2011-PoPoolation,Kofler2011-PoPoolation2}=[] ...</code><br />Only print the citations for the given keys.</dd>
+<dt><code>--format</code></dt><dd><code>TEXT:{bibtex,markdown,both}=bibtex</code><br />Output format for citations.</dd>
+<dt><code>--all</code></dt><dd><code>FLAG</code><br />Print all relevant citations used by commands in grenedalf.</dd>
+<dt><code>--list</code></dt><dd><code>FLAG</code><br />List all available citation keys.</dd>
+</dl>
+

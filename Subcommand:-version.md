@@ -1,6 +1,10 @@
-Extended version information about grenedalf.
+**Synopsis:** Extended version information about grenedalf.
 
-Usage: `grenedalf version`
+**Usage:** `grenedalf version`
+
+Documentation for grenedalf v0.2.0-beta
+
+# Description
 
 ## Description
 
