@@ -89,6 +89,18 @@ Documentation for grenedalf v0.2.0-beta
 <dt><code>--filter-region-set</code></dt><dd><code>TEXT:{union,intersection}=union</code><br />If multiple genomic region filters are set, decide on how to combine the loci of these filters.</dd>
 </dl>
 
+## Numerical Filters
+
+<dl>
+<dt><code>--filter-sample-min-count</code></dt><dd><code>UINT=0</code><br />Minimum base count for a nucleotide (in <code>ACGT</code>) to be considered as an allele. Counts below that are set to zero, and hence ignored as an allele/variant. For example, singleton read sequencing errors can be filtered out this way.</dd>
+<dt><code>--filter-sample-max-count</code></dt><dd><code>UINT=0</code><br />Maximum base count for a nucleotide (in <code>ACGT</code>) to be considered as an allele. Counts abpve that are set to zero, and hence ignored as an allele/variant. For example, spuriously high read counts can be filtered out this way.</dd>
+<dt><code>--filter-sample-min-coverage</code></dt><dd><code>UINT=0</code><br />Minimum coverage expected for a position in a sample to be considered covered. If the sum of nucleotide counts (in <code>ACGT</code>) at a given position in a sample is less than the provided value, the sample is ignored at this position.</dd>
+<dt><code>--filter-sample-max-coverage</code></dt><dd><code>UINT=0</code><br />Maximum coverage expected for a position in a sample to be considered covered. If the sum of nucleotide counts (in <code>ACGT</code>) at a given position in a sample is greater than the provided value, the sample is ignored at this position. This can for example be used to filter spuriously high coverage positions.</dd>
+<dt><code>--filter-total-min-coverage</code></dt><dd><code>UINT=0</code><br />Minimum coverage expected for a position in total to be considered covered. If the sum of nucleotide counts (in <code>ACGT</code>) at a given position in total (across all samples) is less than the provided value, the position is ignored.</dd>
+<dt><code>--filter-total-max-coverage</code></dt><dd><code>UINT=0</code><br />Maximum coverage expected for a position in total to be considered covered. If the sum of nucleotide counts (in <code>ACGT</code>) at a given position in total (across all samples) is greater than the provided value, the position is ignored. This can for example be used to filter spuriously high coverage positions.</dd>
+<dt><code>--filter-total-min-frequency</code></dt><dd><code>FLOAT=0</code><br />Minimum allele frequency that needs to be achieved. Positions where the allele frequency <code>af</code> across all samples, or <code>1 - af</code>, is below this value, are ignored.</dd>
+</dl>
+
 ## Window
 
 <dl>

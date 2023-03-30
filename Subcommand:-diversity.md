@@ -4,6 +4,7 @@
 
 **Required options:**
 
+  * `--filter-sample-min-count`
   * `--window-type`
   * `--pool-sizes`
 
@@ -89,6 +90,15 @@ Documentation for grenedalf v0.2.0-beta
 <dt><code>--filter-region-set</code></dt><dd><code>TEXT:{union,intersection}=union</code><br />If multiple genomic region filters are set, decide on how to combine the loci of these filters.</dd>
 </dl>
 
+## Numerical Filters
+
+<dl>
+<dt><code>--filter-sample-min-count</code></dt><dd><code>UINT:POSITIVE=0</code><br /><strong>Required.</strong> Minimum base count for a nucleotide (in <code>ACGT</code>) to be considered as an allele. Counts below that are set to zero, and hence ignored as an allele/variant. For example, singleton read sequencing errors can be filtered out this way.</dd>
+<dt><code>--filter-sample-max-count</code></dt><dd><code>UINT=0</code><br />Maximum base count for a nucleotide (in <code>ACGT</code>) to be considered as an allele. Counts abpve that are set to zero, and hence ignored as an allele/variant. For example, spuriously high read counts can be filtered out this way.</dd>
+<dt><code>--filter-sample-min-coverage</code></dt><dd><code>UINT=0</code><br />Minimum coverage expected for a position in a sample to be considered covered. If the sum of nucleotide counts (in <code>ACGT</code>) at a given position in a sample is less than the provided value, the sample is ignored at this position.</dd>
+<dt><code>--filter-sample-max-coverage</code></dt><dd><code>UINT=0</code><br />Maximum coverage expected for a position in a sample to be considered covered. If the sum of nucleotide counts (in <code>ACGT</code>) at a given position in a sample is greater than the provided value, the sample is ignored at this position. This can for example be used to filter spuriously high coverage positions.</dd>
+</dl>
+
 ## Window
 
 <dl>
@@ -109,9 +119,6 @@ Documentation for grenedalf v0.2.0-beta
 <dl>
 <dt><code>--pool-sizes</code></dt><dd><code>TEXT</code><br /><strong>Required.</strong> Pool sizes for all samples that are used (not filtered out). Either <br />(1) a single pool size that is used for all samples, <br />(2) a comma- or tab-separated list of pool sizes in the same order as the samples in the input file (including samples that will be filtered out), <br />(3) a path to a file with one pool size per line, in the same order as the samples in the input file (that is, same as (2), but in a file instead of on the command line), or <br />(4) a path to a file that contains a comma- or tab-separated list of sample names and pool sizes, with one name/size pair per line, in any order of lines.</dd>
 <dt><code>--measure</code></dt><dd><code>TEXT:{all,theta-pi,theta-watterson,tajimas-d}=all</code><br />Diversity measure to compute.</dd>
-<dt><code>--min-allele-count</code></dt><dd><code>UINT=2</code><br />Minimum allele count needed for a base count (<code>ACGT</code>) to be considered. Bases below this count are filtered out. Used for the identification of SNPs.</dd>
-<dt><code>--min-coverage</code></dt><dd><code>UINT=4</code><br />Minimum coverage of a site. Sites with a lower coverage will not be considered for SNP identification and coverage estimation.</dd>
-<dt><code>--max-coverage</code></dt><dd><code>UINT=1000000</code><br />Maximum coverage used for SNP identification. Coverage in ALL populations has to be lower or equal to this threshold, otherwise no SNP will be called.</dd>
 </dl>
 
 ## Formatting
