@@ -6,8 +6,6 @@ Documentation for grenedalf v0.2.0-beta
 
 # Description
 
-## Description
-
 The auxiliary command prints references that need to be cited when using grenedalf. By default, it simply prints the grenedalf reference itself.
 
 It can however also be used to print other references used by commands in grenedalf. Each reference has a citation key (similar to how BibTeX uses them). If such `keys` are listed after the command, only the specified references are printed:
