@@ -64,7 +64,9 @@ Documentation for grenedalf v0.2.0-beta
 
 <dl>
 <dt><code>--multi-file-locus-set</code></dt><dd><code>TEXT:{union,intersection}=union</code><br />When multiple input files are provided, select whether the union of all their loci is used, or their intersection. For their union, input files that do not have data at a particular locus are considered to have zero coverage at that locus. Note that we allow to use multiple input files even with different file types.</dd>
-<dt><code>--reference-genome-file</code></dt><dd><code>TEXT:FILE</code><br />Provide a reference genome in fasta format. This allows to correctly assign the reference bases in file formats that do not store them, and serves as an integrity check in those that do.</dd>
+<dt><code>--reference-genome-fasta-file</code></dt><dd><code>TEXT:FILE Excludes: --reference-genome-dict-file --reference-genome-fai-file</code><br />Provide a reference genome in <code>fasta</code> format. This allows to correctly assign the reference bases in file formats that do not store them, and serves as an integrity check in those that do. It further is used as a sequence dictionary to determine the chromosome order and length, on behalf of a dict or fai file.</dd>
+<dt><code>--reference-genome-dict-file</code></dt><dd><code>TEXT:FILE Excludes: --reference-genome-fasta-file --reference-genome-fai-file</code><br />Provide a reference genome sequence dictionary in <code>dict</code> format. It is used to determine the chromosome order and length, without having to provide the full reference genome.</dd>
+<dt><code>--reference-genome-fai-file</code></dt><dd><code>TEXT:FILE Excludes: --reference-genome-fasta-file --reference-genome-dict-file</code><br />Provide a reference genome sequence dictionary in <code>fai</code> format. It is used to determine the chromosome order and length, without having to provide the full reference genome.</dd>
 </dl>
 
 ## Sample Names and Filters
@@ -137,7 +139,7 @@ Documentation for grenedalf v0.2.0-beta
 
 When using this method, please do not forget to cite
 
-> Lucas Czech, Moises Exposito-Alonso.
-> **Grenedalf: Genome Analyses of Differential Allele Frequencies.**
-> *Manuscript in preparation*, 2021.
+> Lucas Czech, Jeffrey Spence, Moises Exposito-Alonso.
+> **grenedalf: population genetic statistics for the next generation of pool sequencing.**
+> *Manuscript in preparation*, 2023.
 > doi:[](https://doi.org/)

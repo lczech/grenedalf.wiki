@@ -14,7 +14,7 @@ Documentation for grenedalf v0.2.0-beta
 ## Settings
 
 <dl>
-<dt><code>--format</code></dt><dd><code>TEXT:{pileup,sync}=pileup</code><br />Select the output file format, either (m)pileup, or PoPollation2 sync.</dd>
+<dt><code>--format</code></dt><dd><code>TEXT:{pileup,sync}=pileup</code><br />Select the output file format, either (m)pileup, or PoPoolation2 sync.</dd>
 <dt><code>--random-seed</code></dt><dd><code>UINT=0</code><br />Set the random seed for generating values, which allows reproducible results. If not provided, the system clock is used to obtain a random seed.</dd>
 </dl>
 
@@ -65,7 +65,7 @@ Documentation for grenedalf v0.2.0-beta
 
 When using this method, please do not forget to cite
 
-> Lucas Czech, Moises Exposito-Alonso.
-> **Grenedalf: Genome Analyses of Differential Allele Frequencies.**
-> *Manuscript in preparation*, 2021.
+> Lucas Czech, Jeffrey Spence, Moises Exposito-Alonso.
+> **grenedalf: population genetic statistics for the next generation of pool sequencing.**
+> *Manuscript in preparation*, 2023.
 > doi:[](https://doi.org/)
