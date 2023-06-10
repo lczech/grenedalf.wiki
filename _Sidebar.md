@@ -9,7 +9,7 @@ Commands:
  * [fst](../wiki/Subcommand:-fst)
  * [license](../wiki/Subcommand:-license)
  * [simulate](../wiki/Subcommand:-simulate)
- * [sync-file](../wiki/Subcommand:-sync-file)
+ * [sync](../wiki/Subcommand:-sync)
  * [version](../wiki/Subcommand:-version)
 
 

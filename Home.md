@@ -24,6 +24,6 @@ The commands have the general structure:
 | [fst](../wiki/Subcommand:-fst) | Compute FST in windows or at individual positions along the genome. |
 | [license](../wiki/Subcommand:-license) | Show the license of grenedalf. |
 | [simulate](../wiki/Subcommand:-simulate) | Create a file with simulated random frequency data. |
-| [sync-file](../wiki/Subcommand:-sync-file) | Create a PoPoolation2 sync file that lists per-sample base counts at each position in the genome. |
+| [sync](../wiki/Subcommand:-sync) | Create a PoPoolation2 sync file that lists per-sample base counts at each position in the genome. |
 | [version](../wiki/Subcommand:-version) | Extended version information about grenedalf. |
 

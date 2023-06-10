@@ -1,6 +1,6 @@
 **Synopsis:** Create a PoPoolation2 sync file that lists per-sample base counts at each position in the genome.
 
-**Usage:** `grenedalf sync-file [options]`
+**Usage:** `grenedalf sync [options]`
 
 Documentation for grenedalf v0.2.0-beta
 
@@ -60,9 +60,9 @@ Documentation for grenedalf v0.2.0-beta
 
 <dl>
 <dt><code>--multi-file-locus-set</code></dt><dd><code>TEXT:{union,intersection}=union</code><br />When multiple input files are provided, select whether the union of all their loci is used, or their intersection. For their union, input files that do not have data at a particular locus are considered to have zero coverage at that locus. Note that we allow to use multiple input files even with different file types.</dd>
-<dt><code>--reference-genome-fasta-file</code></dt><dd><code>TEXT:FILE Excludes: --reference-genome-dict-file --reference-genome-fai-file</code><br />Provide a reference genome in <code>fasta</code> format. This allows to correctly assign the reference bases in file formats that do not store them, and serves as an integrity check in those that do. It further is used as a sequence dictionary to determine the chromosome order and length, on behalf of a dict or fai file.</dd>
-<dt><code>--reference-genome-dict-file</code></dt><dd><code>TEXT:FILE Excludes: --reference-genome-fasta-file --reference-genome-fai-file</code><br />Provide a reference genome sequence dictionary in <code>dict</code> format. It is used to determine the chromosome order and length, without having to provide the full reference genome.</dd>
-<dt><code>--reference-genome-fai-file</code></dt><dd><code>TEXT:FILE Excludes: --reference-genome-fasta-file --reference-genome-dict-file</code><br />Provide a reference genome sequence dictionary in <code>fai</code> format. It is used to determine the chromosome order and length, without having to provide the full reference genome.</dd>
+<dt><code>--reference-genome-fasta-file</code></dt><dd><code>TEXT:FILE Excludes: --reference-genome-dict-file --reference-genome-fai-file</code><br />Provide a reference genome in <code>.fasta[.gz]</code> format. This allows to correctly assign the reference bases in file formats that do not store them, and serves as an integrity check in those that do. It further is used as a sequence dictionary to determine the chromosome order and length, on behalf of a dict or fai file.</dd>
+<dt><code>--reference-genome-dict-file</code></dt><dd><code>TEXT:FILE Excludes: --reference-genome-fasta-file --reference-genome-fai-file</code><br />Provide a reference genome sequence dictionary in <code>.dict</code> format. It is used to determine the chromosome order and length, without having to provide the full reference genome.</dd>
+<dt><code>--reference-genome-fai-file</code></dt><dd><code>TEXT:FILE Excludes: --reference-genome-fasta-file --reference-genome-dict-file</code><br />Provide a reference genome sequence dictionary in <code>.fai</code> format. It is used to determine the chromosome order and length, without having to provide the full reference genome.</dd>
 </dl>
 
 ## Sample Names and Filters
@@ -84,6 +84,13 @@ Documentation for grenedalf v0.2.0-beta
 <dt><code>--filter-region-map-bim</code></dt><dd><code>TEXT:FILE=[] ...</code><br />Genomic positions to filter for, as a MAP or BIM file as used in PLINK. This only uses the chromosome and coordinate per line, and ignores everything else in the file. Multiple region options can be provided, see also <code>--filter-region-set</code>.</dd>
 <dt><code>--filter-region-vcf</code></dt><dd><code>TEXT:FILE=[] ...</code><br />Genomic positions to filter for, as a VCF/BCF file (such as a known-variants file). This only uses the chromosome and position per line, and ignores everything else in the file. Multiple region options can be provided, see also <code>--filter-region-set</code>.</dd>
 <dt><code>--filter-region-set</code></dt><dd><code>TEXT:{union,intersection}=union</code><br />If multiple genomic region filters are set, decide on how to combine the loci of these filters.</dd>
+</dl>
+
+## Settings
+
+<dl>
+<dt><code>--with-header</code></dt><dd><code>FLAG</code><br />We provide an ad-hoc extension of the sync format that allows to store sample names in sync files. When using this flag, a header line is added to the output file of the form: <code>#chr pos ref S1...</code>, where <code>S1...</code> is the list of sample names. Not all tools that read sync files will be able to parse this though.</dd>
+<dt><code>--guess-reference-base</code></dt><dd><code>FLAG</code><br />By default, when reading from input file formats that do not store the reference base, we do not attempt to guess it. When set however, we use the base with the highest count as the reference base for the output. Alternatively, when a reference genome is provided, we use that to correctly set the reference bases, independently of whether this flag is set.</dd>
 </dl>
 
 ## Output
