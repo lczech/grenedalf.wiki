@@ -7,7 +7,7 @@
   * `--coverages`
   * `--length`
 
-Documentation for grenedalf v0.2.0-beta
+Documentation for grenedalf v0.2.0
 
 # Options
 
@@ -67,5 +67,5 @@ When using this method, please do not forget to cite
 
 > Lucas Czech, Jeffrey Spence, Moises Exposito-Alonso.
 > **grenedalf: population genetic statistics for the next generation of pool sequencing.**
-> *Manuscript in preparation*, 2023.
-> doi:[](https://doi.org/)
+> *arXiv*, 2023.
+> doi:[arXiv:2306.11622](https://doi.org/arXiv:2306.11622)

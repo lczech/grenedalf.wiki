@@ -2,7 +2,7 @@
 
 **Usage:** `grenedalf license [options]`
 
-Documentation for grenedalf v0.2.0-beta
+Documentation for grenedalf v0.2.0
 
 ## Description
 
