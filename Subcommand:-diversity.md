@@ -163,7 +163,7 @@ When using this method, please do not forget to cite
 > Lucas Czech, Jeffrey Spence, Moises Exposito-Alonso.
 > **grenedalf: population genetic statistics for the next generation of pool sequencing.**
 > *arXiv*, 2023.
-> doi:[arXiv:2306.11622](https://doi.org/arXiv:2306.11622)
+> doi:[10.48550/arXiv.2306.11622](https://doi.org/10.48550/arXiv.2306.11622)
 
 > Robert Kofler, Pablo Orozco-terWengel, Nicola De Maio, Ram Vinay Pandey, Viola Nolte, Andreas Futschik, Carolin Kosiol, Christian Schlötterer.
 > **PoPoolation: A Toolbox for Population Genetic Analysis of Next Generation Sequencing Data from Pooled Individuals.**
