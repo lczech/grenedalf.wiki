@@ -2,7 +2,6 @@
 
 Commands:
 
- * [afs-heatmap](../wiki/Subcommand:-afs-heatmap)
  * [citation](../wiki/Subcommand:-citation)
  * [diversity](../wiki/Subcommand:-diversity)
  * [frequency](../wiki/Subcommand:-frequency)

@@ -2,7 +2,7 @@
 
 **Usage:** `grenedalf version`
 
-Documentation for grenedalf v0.2.0
+Documentation for grenedalf v0.3.0
 
 ## Description
 
