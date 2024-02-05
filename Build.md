@@ -1,4 +1,4 @@
-We recommend to first try the pre-compiled binaries of the latest [Release](https://github.com/lczech/grenedalf/releases). If that does not work, grenedalf can be build from source as follows.
+We recommend to first try the pre-compiled binaries of the latest [Release](https://github.com/lczech/grenedalf/releases), by downloading the binary for your system from the "Assets" list below the release. If that does not work, grenedalf can be build from source as follows.
 
 Build system requirements:
 
