@@ -38,7 +38,7 @@ cd grenedalf
 make
 ~~~
 
-You can also use the green "Code" button above or
+You can also use the green "Code" button [on the main page of the repository](https://github.com/lczech/grenedalf) or
 [click here](https://github.com/lczech/grenedalf/archive/master.zip) to download the source
 as a zip. Unpack, and call `make` in the main directory to build everything.
 
