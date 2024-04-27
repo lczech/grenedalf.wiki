@@ -1,0 +1,63 @@
+# Overview
+
+Most of the options are listed in the same order in which they are applied. That way, the list of options can be read top to bottom, to see what is happening to the flow of data at each point. We here walk through the options in that order as well.
+
+# Input file options
+
+For efficiency, grenedalf generally streams through the input files, and runs all computations in one pass through the data. That is, it linearly reads through the files, and only keeps the data in memory that is needed. See [Windowing options](../wiki/General-Usage#windowing-options) below for details on the memory requirements.
+
+This one-pass approach necessitates the data to be sorted by genome coordinates. When working with a single input file, the order of chromosomes does not matter. However, in order to simultaneously stream through multiple files, we also need to know the order of chromosomes, to synchronize the positions. If chromosomes in the data are not sorted lexicographically, a reference genome fasta file, or a dict or fai file needs to be provided to specify the order.
+
+The internal data representation of grenedalf is similar to the sync format (see below), in that we store nucleotide base counts for all four bases `ACGT` per sample and position in the genome. This allows multiallelic SNPs to be considered, which would not be possible with a simple reference vs alternative (or major vs minor) allele frequency. Thus, any of the file formats below is internally converted to a simple count of nucleotide bases.
+
+## Input SAM/BAM/CRAM
+
+We support all three file formats, with their typical idiosyncratic options, mostly following the approach of [samtools](https://www.htslib.org/).
+
+## Input (m)pileup
+
+For completeness, we support (m)pileup files, although we do not recommend to use them. This is because generally, sam/bam/cram files are use to create (m)pileup files in the first place anyway, at lower storage costs, and with more flexibility in terms of the options. For instance, at the moment, we do not consider the mapping quality in (m)pileup files, meaning that low quality mappings need to be discarded in the sam/bam/cram to (m)pileup conversion step already.
+
+## Input sync
+
+This simple format has been suggested by PoPoolation2, see [here](https://sourceforge.net/p/popoolation2/wiki/Manual/), as a space-efficient and very fast format for pooled data. It simply contains the nucleotide base counts for each pooled sample at each position in the genome:
+
+    2L  79  G   0:0:0:15:0:0    0:0:0:38:0:0
+    2L  80  A   12:0:0:0:0:0    38:0:0:0:0:0
+    2L  81  A   14:0:0:0:0:0    43:0:0:0:0:0
+    2L  82  A   14:0:0:0:0:0    42:0:0:0:0:0
+
+ - Column 1: reference chromosome/contig
+ - Column 2: position on the reference chromosome/contig
+ - Column 3: reference base
+ - Columns 4...: base counts for all populations in the form `A:T:C:G:N:D`, with `N` being "any" base, and `D` being deletions
+
+Note that the numbers are counts, although PoPoolation2 refers to them as "allele frequencies". Typically, when converting sam/bam/cram to sync, these counts simply represent the number of reads that have that particular base at the position in the genome. This implies that the total coverage per position is simply the sum of the `ATCG` counts in the sync format.
+
+We furthermore support two extensions of the format that have not been part of the original specification:
+
+ - Header line in the format `#chr pos ref sample1 sample2 ...`, tab separated. The original format has no means of naming the samples. Using this format as the first line in the file allows to specify sample names.
+ - Missing data entries in the format `.:.:.:.:.:.`. The original format circumvented this by using 0 counts in positions where a sample did not have data, which is indistinguishable from, e.g., a sample where low counts have been filtered out.
+
+In the current absence of more flexible pool-sequencing-specific file formats, we strongly suggest to convert sam/bam files to sync files when multiple analyses need to be run on pooled data. This is the fastest file format to read with grenedalf, and we additionally support gzipped sync files, to safe storage space.
+
+## Input VCF/BCF
+
+For completeness, we support to read VCF files. The `AD` (alleleic depth) FORMAT field for the reference and alternative allele is then used to determine the counts. As the VCF is however intended for individuals, and not for pools, we strongly recommend to not use it. Having a VCF of pooled data typically means that some form of variant caller has been used, of which most are not suitable for pool sequencing data in the first place. Still, we offer this input in case some tool has been used that produces reasonable pool sequencing variant calls.
+
+Note: In case that some pool-sequencing-specific variant caller outputs a VCF that does not store the relevant data in the `AD` FORMAT field, please let us know by [opening an issue](https://github.com/lczech/grenedalf/issues), so that we can include for that format as well.
+
+## Input frequency table
+
+This input file type allows to read from a generic table format, such as `csv`, with each line containing the data at one position in the genome. We offer a lot of flexibility of types of input data here - as long as some counts or frequencies per sample can be calculated, we can use it. The naming of the columns is also rather flexible, with defaults that should be able to parse most tables with reasonable column names - but which can be overwritten to match other naming conventions if needed.
+
+ - In the simplest case, the table can provide reference and alternative count columns for each sample, again simply as count data similar to the sync format. 
+ - Alternatively, a reference count and the coverage of the sample can be provided, in which case the alternative count is their difference, or the other way round (alternative and coverage counts). 
+ - Furthermore, instead of counts, a frequency can be provided (either of the reference or alternative allele, see `--frequency-table-freq-is-ref`), along with a coverage column. This allows us to compute reference and alternative counts again. 
+ - Lastly, if only a frequency column per sample is provided, that is, in the absence of a coverage table, we instead just multiply the frequency by a large number (at the time of writing, we use 1000000 by default, see `--frequency-table-cov-factor`) to convert to counts. This is a workaround to use, for instance, HAF-pipe ([code](https://github.com/petrov-lab/HAFpipe-line), [article](https://doi.org/10.1534/g3.119.400755)). HAF-pipe currently only outputs frequencies, and an overall "effective coverage" that indicates the "precision" that the frequencies express. Using this effective coverage as the `--frequency-table-cov-factor` then allows to transform the frequencies into counts that contain the correct coverage again.
+
+Note that because this table format only offers ref vs alt counts/frequencies, it can only be used for biallelic SNP data. If more than one alternative needs to be considered, use the sync format instead.
+
+# Windowing options
+
+Memory requirements: The `sliding`, `queue`, and `regions` window types need to keep data in memory on the order of the window size, to allow for strides smaller than the window size to work in one pass through the data. On the other hand, the `single`, `chromosomes`, and `genome` window types only keep some buffer of data in memory for speed.
