@@ -51,7 +51,7 @@ Note: In case that some pool-sequencing-specific variant caller outputs a VCF th
 
 This input file type allows to read from a generic table format, such as `csv`, with each line containing the data at one position in the genome. We offer a lot of flexibility of types of input data here - as long as some counts or frequencies per sample can be calculated, we can use it. The naming of the columns is also rather flexible, with defaults that should be able to parse most tables with reasonable column names - but which can be overwritten to match other naming conventions if needed.
 
-At minimum, the table needs to contain a column for the chromosome name, and one for the positions on the chromosomes. Additionally, reference and alternative base columns can (and should) be provided. If not, we use some fixed defaults, which are hence meaningless - but for our typical statistics, the identity of the bases (`ACGT`) does not matter anyway.
+At minimum, the table needs to contain a column for the chromosome name, and one for the positions on the chromosomes. Additionally, reference and alternative base columns can be provided. Alternatively, the `--reference-genome-fasta-file` can be used to specify the reference bases (which however leaves the alternative bases unspecified, so we use the transition base of the reference). If neither is given, we use some fixed defaults, which are hence meaningless - but for our typical statistics, the identity of the bases (`ACGT`) does not matter anyway.
 
 Then, the actual per-sample data columns need to be provided:
 
