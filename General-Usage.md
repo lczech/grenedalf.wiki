@@ -76,8 +76,11 @@ HAF-pipe is a tool to obtain haplotype-inferred allele frequencies from pool-seq
 The basic setup of HAF-pipe unfortunately needs to be run individually per chromosome, and outputs allele frequency tables (`afSite`) that only contain a position on the chromosome and the allele frequency at this position. In order to use those in grenedalf, we first need to add back the chromosome column. Assuming we have three chromosomes `chr1`, `chr2`, and `chr3`, and three corresponding output files of HAF-pipe `sample1.chr1.afSite`, `sample1.chr2.afSite`, and `sample1.chr3.afSite`, we can add the missing chromosome columns and join all files into a single sample with these shell commands:
 
 ~~~.sh
+# We expect files with names sample1.*.afSite
+SAMPLE=sample1
+
 # Initialize the output file with the header
-echo "chr,pos,af" > sample.csv
+echo "chr,pos,af" > ${SAMPLE}.csv
 
 # Traverse all HAF-pipe allele frequency files
 for file in sample1.*.afSite; do
@@ -85,7 +88,7 @@ for file in sample1.*.afSite; do
     value=$(echo "$file" | rev | cut -d '.' -f2 | rev)
 
     # Use awk to prepend the extracted name to every line, skip adding header for each file
-    awk -v val="$value" 'BEGIN {FS=OFS=","} {if(NR==1) next; print val,$0}' "$file" >> sample1.csv
+    awk -v val="$value" 'BEGIN {FS=OFS=","} {if(NR==1) next; print val,$0}' "$file" >> ${SAMPLE}.csv
 done
 ~~~
 
