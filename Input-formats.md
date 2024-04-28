@@ -4,15 +4,15 @@ This one-pass approach necessitates the data to be sorted by genome coordinates.
 
 The internal data representation of grenedalf is similar to the sync format (see below), in that we store nucleotide base counts for all four bases `ACGT` per sample and position in the genome. This allows multiallelic SNPs to be considered, which would not be possible with a simple reference vs alternative (or major vs minor) allele frequency. Thus, any of the file formats below is internally converted to a simple count of nucleotide bases.
 
-# Input SAM/BAM/CRAM
+# SAM/BAM/CRAM
 
 We support all three file formats, with their typical idiosyncratic options, mostly following the approach of [samtools](https://www.htslib.org/).
 
-# Input (m)pileup
+# (m)pileup
 
 For completeness, we support (m)pileup files, although we do not recommend to use them. This is because generally, sam/bam/cram files are use to create (m)pileup files in the first place anyway, at lower storage costs, and with more flexibility in terms of the options. For instance, at the moment, we do not consider the mapping quality in (m)pileup files, meaning that low quality mappings need to be discarded in the sam/bam/cram to (m)pileup conversion step already.
 
-# Input sync
+# sync
 
 This simple format has been suggested by PoPoolation2, see [here](https://sourceforge.net/p/popoolation2/wiki/Manual/), as a space-efficient and very fast format for pooled data. It simply contains the nucleotide base counts for each pooled sample at each position in the genome:
 
@@ -35,13 +35,13 @@ We furthermore support two extensions of the format that have not been part of t
 
 In the current absence of more flexible pool-sequencing-specific file formats, we strongly suggest to convert `sam`/`bam` files to sync files when multiple analyses need to be run on pooled data. This is the most compact format, as we do not store every read and every base, but only their counts overall. Hence, this is by far the fastest file format to read with grenedalf, and we additionally support gzipped sync files, to safe storage space.
 
-# Input VCF/BCF
+# VCF/BCF
 
 For completeness, we support to read VCF files. The `AD` (alleleic depth) FORMAT field for the reference and alternative allele is then used to determine the counts. As the VCF is however intended for individuals, and not for pools, we strongly recommend to not use it. Having a VCF of pooled data typically means that some form of variant caller has been used, of which most are not suitable for pool sequencing data in the first place. See [here](https://www.biorxiv.org/content/10.1101/2022.02.02.477408v2.abstract) for our examination of this. Still, we offer this input in case some tool has been used that produces reasonable pool sequencing variant calls.
 
 Note: In case that some pool-sequencing-specific variant caller outputs a VCF that does not store the relevant data in the `AD` FORMAT field, please let us know by [opening an issue](https://github.com/lczech/grenedalf/issues), so that we can include for that format as well.
 
-# Input frequency table
+# Frequency tables
 
 This input file type allows to read from a generic table format, such as `csv`, with each line containing the data at one position in the genome. We offer a lot of flexibility of types of input data here - as long as some counts or frequencies per sample can be calculated, we can use it. The naming of the columns is also rather flexible, with defaults that should be able to parse most tables with reasonable column names - but which can be overwritten to match other naming conventions if needed.
 
@@ -63,7 +63,7 @@ As noted above, by default we parse these header column names and guess their co
 
 Note that because this table format only offers ref vs alt counts/frequencies, it can only be used for biallelic SNP data. If more than one alternative needs to be considered, use the sync format instead.
 
-# HAF-pipe
+# HAF-pipe allele frequencies
 
 HAF-pipe is a tool to obtain haplotype-inferred allele frequencies from pool-seq data, for studies where the founder population is known. This is for instance the case in Evolve-and-Resequence experiments, and gives more reliable frequencies with a higher effective coverage than can be obtained from raw read counts. See the [article](https://doi.org/10.1534/g3.119.400755) and the [code repository](https://github.com/petrov-lab/HAFpipe-line) for details.
 
