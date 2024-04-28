@@ -1,5 +1,11 @@
 [Home](../wiki)
 
+[General usage](../wiki/General-usage)
+
+  * [Build instructions](../wiki/Build-instructions)
+  * [Input formats](../wiki/Input-formats)
+  * [Windowing](../wiki/Windowing)
+
 Commands:
 
  * [citation](../wiki/Subcommand:-citation)
