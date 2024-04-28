@@ -1,6 +1,6 @@
 [Home](../wiki)
 
-[General usage](../wiki/General-usage)
+General usage
 
   * [Build instructions](../wiki/Build-instructions)
   * [Input formats](../wiki/Input-formats)
