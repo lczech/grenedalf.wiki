@@ -58,16 +58,38 @@ Then, the actual per-sample data columns need to be provided:
  - In the simplest case, the table can provide reference and alternative count columns for each sample, again simply as count data similar to the sync format. 
  - Alternatively, a reference count and the coverage of the sample can be provided, in which case the alternative count is their difference, or the other way round (alternative and coverage counts). 
  - Furthermore, instead of counts, a frequency can be provided (either of the reference or alternative allele, see `--frequency-table-freq-is-ref`), along with a coverage column. This allows us to compute reference and alternative counts again. 
- - Lastly, if only a frequency column per sample is provided, that is, in the absence of a coverage column, we instead just multiply the frequency by a large number (at the time of writing, we use 1000000 by default, see `--frequency-table-cov-factor`) to convert to counts. Obviously, this artificial coverage is higher than to be expected in any realistic data, but is meant to capture frequencies without losing too much precision due to the conversion to integer counts. Hence, when using this format, it is important to check that the statistic does not depend on coverage - if so, it might be better to set a lower coverage factor that is more realistic. This whole approach is a workaround to use, for instance, HAF-pipe ([article](https://doi.org/10.1534/g3.119.400755), [code](https://github.com/petrov-lab/HAFpipe-line)). HAF-pipe currently only outputs frequencies, and an overall "effective coverage" that indicates the "precision" that the frequencies express. Using this effective coverage as the `--frequency-table-cov-factor` then allows to transform the frequencies into counts that contain the correct coverage again.
+ - Lastly, if only a frequency column per sample is provided, that is, in the absence of a coverage column, we instead simply multiply the frequency by a large number (at the time of writing, we use 1,000,000 by default, see `--frequency-table-cov-factor`) to convert to counts. Obviously, this default coverage is higher than to be expected in any realistic data, but is meant to capture frequencies without losing too much precision due to the conversion to integer counts. It is of course more meaningful to use the actual coverage, if available. Hence, when using this format, it is important to check that the statistic does not depend on coverage - if so, it might be better to set a lower coverage factor that is more realistic. This whole approach is a workaround to use, for instance, HAF-pipe ([article](https://doi.org/10.1534/g3.119.400755), [code](https://github.com/petrov-lab/HAFpipe-line)), see below for details.
 
-All these columns need to be specified by a header line, so that we can interpret the values of each column correctly. Here are some exemplary header lines:
+All these columns need to be specified by a header line, so that we can interpret the values of each column correctly. The columns need to be separated by the `--frequency-table-separator-char`, which defaults to comma. Here are some exemplary header lines:
 
- - `chromosome position reference alternative SampleA-reference-count SampleA-alternative-count ...`
- - `chr pos ref alt sample1.freq sample1.cov ...`
+ - `chromosome,position,reference,alternative,SampleA-reference-count,SampleA-alternative-count,...`
+ - `chr,pos,ref,alt,sample1.freq,sample1.cov ...`
 
-As noted above, by default we parse these header column names and guess their corresponding meaning. See the `--frequency-table-...` options for details on the default column names that we expect, and use these options to overwrite those if needed.
+As noted above, by default we parse these header column names and guess their corresponding meaning. See the `--frequency-table-...` options for details on the default column names that we expect, and use these options to overwrite those if needed for your format.
 
 Note that because this table format only offers ref vs alt counts/frequencies, it can only be used for biallelic SNP data. If more than one alternative needs to be considered, use the sync format instead.
+
+## HAF-pipe
+
+HAF-pipe is a tool to obtain haplotype-inferred allele frequencies from pool-seq data, for studies where the founder population is known. This is for instance the case in Evolve-and-Resequence experiments, and gives more reliable frequencies with a higher effective coverage than can be obtained from raw read counts. See the [article](https://doi.org/10.1534/g3.119.400755) and the [code repository](https://github.com/petrov-lab/HAFpipe-line) for details.
+
+The basic setup of HAF-pipe unfortunately needs to be run individually per chromosome, and outputs allele frequency tables (`afSite`) that only contain a position on the chromosome and the allele frequency at this position. In order to use those in grenedalf, we first need to add back the chromosome column. Assuming we have three chromosomes `chr1`, `chr2`, and `chr3`, and three corresponding output files of HAF-pipe `sample1.chr1.afSite`, `sample1.chr2.afSite`, and `sample1.chr3.afSite`, we can add the missing chromosome columns and join all files into a single sample with these shell commands:
+
+    # Initialize the output file with the header
+    echo "chr,pos,af" > sample.csv
+
+    # Traverse all HAF-pipe allele frequency files
+    for file in sample1.*.afSite; do
+      # Extract the chromosome name from the file name
+      value=$(echo "$file" | rev | cut -d '.' -f2 | rev)
+      
+      # Use awk to prepend the extracted name to every line, skip adding header for each file
+      awk -v val="$value" 'BEGIN {FS=OFS=","} {if(NR==1) next; print val,$0}' "$file" >> sample1.csv
+    done
+
+This needs to be run for every sample. Alternatively, we have implemented the whole workflow of HAF-pipe, including the mapping to create the per-sample `bam` files, in our [grenepipe](https://github.com/moiexpositoalonsolab/grenepipe) pipeline. See [here](https://github.com/moiexpositoalonsolab/grenepipe/wiki/Advanced-Usage#frequency-calling-from-pool-seq-data-with-haf-pipe) for details on the HAF-pipe setup in grenepipe. This yields per-sample frequency files with all chromosomes, as well as one large table containing all chromosomes for all samples.
+
+These frequency tables can then be used in grenedalf as input for the `--frequency-table-path`. In order to calculate the overall "effective coverage" that the HAF-pipe frequencies represent, see [here](https://github.com/petrov-lab/HAFpipe-line?tab=readme-ov-file#effective-coverage-calculator). Using this effective coverage as the `--frequency-table-cov-factor` then allows to transform the frequencies into counts that contain the correct (effective) coverage of the HAF-pipe frequencies.
 
 # Windowing options
 
