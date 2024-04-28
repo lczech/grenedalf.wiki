@@ -13,6 +13,7 @@ Build system requirements:
     Usually, they should already be available on Unix/Linux/MacOS systems though.
     We include them below anyway, just in case.
 
+These all are typical build tools which should be available for any Unix/Linux/MacOS system.
 To install these, run:
 
   * On MacOS with [homebrew](https://brew.sh/):
@@ -25,7 +26,8 @@ To install these, run:
     ~~~
   * On computer clusters, where you usually do not have the rights to install these tools
     directly, try the `module load` system (or equivalent for your cluster) to load sufficiently
-    recent versions of the build tools.
+    recent versions of the build tools. Usually, those are all packaged into a module that contains
+    all the above mentioned typical build tools.
 
 This works in our [CI tests](https://github.com/lczech/grenedalf/actions);
 if it does not work for you, please open an [issue](https://github.com/lczech/grenedalf/issues).
