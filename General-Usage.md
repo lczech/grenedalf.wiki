@@ -75,17 +75,19 @@ HAF-pipe is a tool to obtain haplotype-inferred allele frequencies from pool-seq
 
 The basic setup of HAF-pipe unfortunately needs to be run individually per chromosome, and outputs allele frequency tables (`afSite`) that only contain a position on the chromosome and the allele frequency at this position. In order to use those in grenedalf, we first need to add back the chromosome column. Assuming we have three chromosomes `chr1`, `chr2`, and `chr3`, and three corresponding output files of HAF-pipe `sample1.chr1.afSite`, `sample1.chr2.afSite`, and `sample1.chr3.afSite`, we can add the missing chromosome columns and join all files into a single sample with these shell commands:
 
-    # Initialize the output file with the header
-    echo "chr,pos,af" > sample.csv
+~~~.sh
+# Initialize the output file with the header
+echo "chr,pos,af" > sample.csv
 
-    # Traverse all HAF-pipe allele frequency files
-    for file in sample1.*.afSite; do
-      # Extract the chromosome name from the file name
-      value=$(echo "$file" | rev | cut -d '.' -f2 | rev)
-      
-      # Use awk to prepend the extracted name to every line, skip adding header for each file
-      awk -v val="$value" 'BEGIN {FS=OFS=","} {if(NR==1) next; print val,$0}' "$file" >> sample1.csv
-    done
+# Traverse all HAF-pipe allele frequency files
+for file in sample1.*.afSite; do
+    # Extract the chromosome name from the file name
+    value=$(echo "$file" | rev | cut -d '.' -f2 | rev)
+
+    # Use awk to prepend the extracted name to every line, skip adding header for each file
+    awk -v val="$value" 'BEGIN {FS=OFS=","} {if(NR==1) next; print val,$0}' "$file" >> sample1.csv
+done
+~~~
 
 This needs to be run for every sample. Alternatively, we have implemented the whole workflow of HAF-pipe, including the mapping to create the per-sample `bam` files, in our [grenepipe](https://github.com/moiexpositoalonsolab/grenepipe) pipeline. See [here](https://github.com/moiexpositoalonsolab/grenepipe/wiki/Advanced-Usage#frequency-calling-from-pool-seq-data-with-haf-pipe) for details on the HAF-pipe setup in grenepipe. This yields per-sample frequency files with all chromosomes, as well as one large table containing all chromosomes for all samples.
 
