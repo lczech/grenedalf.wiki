@@ -8,7 +8,7 @@ Furthermore, we offer an option to group samples by merging their counts. This s
 
 # Region filters
 
-These options allow to subset the computation and output to certain regions of interest. As of now, we still have to read through the whole input, for implementation reasons (jumping in files is tricky, and not all formats support it). Hence, when testing analyses, it might be beneficial to subset the data to a region of interest once, by creating a `sync` file that only contains that region, and then using this for the analyses. See the [sync command](../wiki/Subcommand:-sync) for details.
+These options allow to subset the computation and output to certain regions of interest. As of now, we still have to read through the whole input, for implementation reasons (jumping in files is tricky, and not all formats support it). Hence, when testing analyses, it might be beneficial to subset the data to a region of interest once, by creating a `sync` file that only contains that region, and then using this for the analyses. See the [sync](../wiki/Subcommand:-sync) command for details.
 
 # Numerical filters
 
