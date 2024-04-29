@@ -15,7 +15,7 @@ With `x` marking SNPs, and `-` marking either invariant or missing positions, an
      ---x--x---x-xx---x-xx-x--x----x-x-x---x--
      [     ][    ][   ][ ][   ][     ][      ]
 
-Each window contains 2 SNPs, as well as the data from the positions in front of each SNP. The last window then also contains the trail of non-SNP data. This way, each input position is used in exactly one window (when the stride is equal to the count at least).
+Each window contains 2 SNPs, as well as the data from the positions in front of each SNP. The last window then also contains the trail of non-SNP data. This way, each input position is used in exactly one window (at least for the default case where the stride is equal to the count).
 
 Note that the selection of which positions are relevant here (the `x` positions) is done _after_ all numerical filters have been applied. That is, any position that did not pass any of the filters will be considered as not relevant (the `-` positions). Typical statistics (diversity, FST) will then also add a filter for invariant positions, so that only true SNPs remain for these windows. This allows statistics to properly normalize their values per window.
 
@@ -25,7 +25,7 @@ This simply treats each position of the input as a "window" of size 1. This is h
 
 # Region windows
 
-This is the most flexible approach, where the user defines the windows via some file. These regions can be nested or overlapping as needed. The statistics are then computed for each such defined region, which for instance be genes, LD-blocks, etc. With this approach, any atypical use case that is not covered by the other window approaches can be achieved.
+This is the most flexible approach, where the user defines the windows via some file. These regions can be nested or overlapping as needed. The statistics are then computed for each such defined region, which for instance can be genes, LD-blocks, etc, depending on the analysis needs. With this approach, any atypical use case that is not covered by the other window approaches can be achieved.
 
 # Chromosomes and Genome
 
