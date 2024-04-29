@@ -27,7 +27,7 @@ This simply treats each position of the input as a "window" of size 1. This is h
 
 # Region windows
 
-This is the most flexible approach, where the user defines the windows via some file. These regions can be nested or overlapping as needed. The statistics are then computed for each such defined region, which for instance can be genes, LD-blocks, etc, depending on the analysis needs. With this approach, any atypical use case that is not covered by the other window approaches can be achieved.
+This is the most flexible approach, where the user defines the windows via some file, typically containing one window position per line (chromosome and start and end position of the window). These regions can be nested or overlapping as needed. The statistics are then computed for each such defined region, which for instance can be genes, LD-blocks, etc, depending on the analysis needs. With this approach, any a-typical use case that is not covered by the other window approaches can be achieved.
 
 # Chromosomes and Genome
 
