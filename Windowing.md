@@ -19,7 +19,7 @@ Each window contains 2 SNPs, as well as the data from the positions in front of 
 
 Note that the selection of which positions are relevant here (the `x` positions) is done _after_ all numerical filters have been applied. That is, any position that did not pass any of the filters will be considered as not relevant (the `-` positions). Typical statistics (diversity, FST) will then also add a filter for invariant positions, so that only true SNPs remain for these windows. This allows statistics to properly normalize their values per window.
 
-This also means that the window positions along the genome will vary depending on the input. In particular when running analyses on multiple samples, it hence makes sense to analyze all of them at once, in order to make sure that the same window boundaries are used for all of them.
+This also means that the window positions along the genome will vary depending on the input. For instance, adding another population sample to the input might introduce new SNP positions that were invariant in the previous samples. In particular when running analyses on multiple samples, it hence makes sense to analyze all of them at once, in order to make sure that the same window boundaries are used for all of them.
 
 # Single positions
 
