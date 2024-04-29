@@ -4,7 +4,7 @@ Many statistics are typically computed within windows along the genome. We offer
 
 This is the classical approach, where each window has a fixed length of genomic coordinates (positions on the genome). The window width and the stride (how far to move with each window) can be configured as needed. This is hence independent of the actual data - missing data, invariant positions, etc, will simply be part of the windows as they come in the data. 
 
-When a reference genome fasta, dict, or fai file is given, the chromosome lengths from there will be used, so that intervals at the end of chromosomes, where there might be missing data, are still constructed properly. Without such reference, we can not distinguish missing data from the end of the chromosome.
+When a reference genome `fasta`, `dict`, or `fai` file is given, the chromosome lengths from there will be used, so that intervals at the end of chromosomes, where there might be missing data, are still constructed properly. Without such reference, we can not distinguish missing data from the end of the chromosome, and just stop with the windows whenever the data ends.
 
 # Queue window
 
