@@ -39,7 +39,7 @@ In the current absence of more flexible pool-sequencing-specific file formats, w
 
 For completeness, we support to read VCF files. The `AD` (alleleic depth) FORMAT field for the reference and alternative allele is then used to determine the counts. As the VCF is however intended for individuals, and not for pools, we strongly recommend to not use it. Having a VCF of pooled data typically means that some form of variant caller has been used, of which most are not suitable for pool sequencing data in the first place. See [here](https://www.biorxiv.org/content/10.1101/2022.02.02.477408v2.abstract) for our examination of this. Still, we offer this input in case some tool has been used that produces reasonable pool sequencing variant calls.
 
-Note: In case that some pool-sequencing-specific variant caller outputs a VCF that does not store the relevant data in the `AD` FORMAT field, please let us know by [opening an issue](https://github.com/lczech/grenedalf/issues), so that we can include for that format as well.
+Note: In case that some pool-sequencing-specific variant caller outputs a VCF that does not store the relevant data in the `AD` FORMAT field, please let us know by [opening an issue](https://github.com/lczech/grenedalf/issues), so that we can include support for that format as well.
 
 # Frequency tables
 
