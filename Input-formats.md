@@ -74,7 +74,7 @@ The basic setup of HAF-pipe unfortunately needs to be run individually per chrom
 SAMPLE=sample1
 
 # Initialize the output file with the header
-echo "chr,pos,af" > ${SAMPLE}.csv
+echo "chr,pos,${SAMPLE}.af" > ${SAMPLE}.csv
 
 # Traverse all HAF-pipe allele frequency files
 for file in sample1.*.afSite; do
@@ -86,6 +86,8 @@ for file in sample1.*.afSite; do
 done
 ~~~
 
-This needs to be run for every sample. Alternatively, we have implemented the whole workflow of HAF-pipe, including the mapping to create the per-sample `bam` files, in our [grenepipe](https://github.com/moiexpositoalonsolab/grenepipe) pipeline. See [here](https://github.com/moiexpositoalonsolab/grenepipe/wiki/Advanced-Usage#frequency-calling-from-pool-seq-data-with-haf-pipe) for details on the HAF-pipe setup in grenepipe. This yields per-sample frequency files with all chromosomes, as well as one large table containing all chromosomes for all samples.
+This needs to be run for every sample. It is in principle also possible to extend the above script to produce one output table for multiple samples combined. However, in that case, one needs to ensure that they all contain the exact same positions, or to take care of writing lines that correspond to the same position of each file. Furthermore, the input sample naming scheme etc will be different for each project. Hence, we do not provide a one-size-fits-all script here.
+
+Alternatively, we have implemented the whole workflow of HAF-pipe, including the mapping to create the per-sample `bam` files, in our [grenepipe](https://github.com/moiexpositoalonsolab/grenepipe) pipeline. See [here](https://github.com/moiexpositoalonsolab/grenepipe/wiki/Advanced-Usage#frequency-calling-from-pool-seq-data-with-haf-pipe) for details on the HAF-pipe setup in grenepipe. This yields per-sample frequency files with all chromosomes, as well as one large table containing all chromosomes for all samples.
 
 These frequency tables can then be used in grenedalf as input for the `--frequency-table-path`, as explained above. See there for details. In order to calculate the overall "effective coverage" that the HAF-pipe haplotype-corrected allele frequencies represent, see [here](https://github.com/petrov-lab/HAFpipe-line?tab=readme-ov-file#effective-coverage-calculator). Using this effective coverage as the `--frequency-table-cov-factor` then allows to transform the frequencies into counts that contain the correct (effective) coverage of the HAF-pipe frequencies.
