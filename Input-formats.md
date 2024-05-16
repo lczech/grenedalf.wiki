@@ -79,10 +79,10 @@ echo "chr,pos,${SAMPLE}.af" > ${SAMPLE}.csv
 # Traverse all HAF-pipe allele frequency files
 for file in sample1.*.afSite; do
     # Extract the chromosome name from the file name
-    value=$(echo "$file" | rev | cut -d '.' -f2 | rev)
+    chrom=$(echo "$file" | rev | cut -d '.' -f2 | rev)
 
     # Use awk to prepend the extracted name to every line, skip adding header for each file
-    awk -v val="$value" 'BEGIN {FS=OFS=","} {if(NR==1) next; print val,$0}' "$file" >> ${SAMPLE}.csv
+    awk -v chrom="$chrom" 'BEGIN {FS=OFS=","} {if(NR==1) next; print chrom,$0}' "$file" >> ${SAMPLE}.csv
 done
 ~~~
 
