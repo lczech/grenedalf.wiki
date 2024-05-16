@@ -1,0 +1,56 @@
+**Synopsis:** Create a cathedral plot, using the pre-computated cathedral data.
+
+**Usage:** `grenedalf cathedral-plot [options]`
+
+Documentation for grenedalf v0.3.0
+
+# Options
+
+## Input
+
+<dl>
+<dt><code>--json-path</code></dt><dd><code>TEXT:PATH(existing)=[] ... Excludes: --csv-path</code><br />List of json files or directories to process. For directories, only files with the extension <code>.json</code> are processed. To input more than one file or directory, either separate them with spaces, or provide this option multiple times.</dd>
+<dt><code>--csv-path</code></dt><dd><code>TEXT:PATH(existing)=[] ... Excludes: --json-path</code><br />List of csv files or directories to process. For directories, only files with the extension <code>.csv</code> are processed. To input more than one file or directory, either separate them with spaces, or provide this option multiple times.</dd>
+</dl>
+
+## Color
+
+<dl>
+<dt><code>--color-list</code></dt><dd><code>TEXT=inferno</code><br />List of colors to use for the palette. Can either be the name of a color list, a file containing one color per line, or an actual comma-separated list of colors. Colors can be specified in the format <code>#rrggbb</code> using hex values, or by web color names.</dd>
+<dt><code>--reverse-color-list</code></dt><dd><code>FLAG</code><br />If set, the order of colors of the <code>--color-list</code> is reversed.</dd>
+<dt><code>--under-color</code></dt><dd><code>TEXT=#ff00ff</code><br />Color used to indicate values below the min value. Color can be specified in the format <code>#rrggbb</code> using hex values, or by web color names.</dd>
+<dt><code>--clip-under</code></dt><dd><code>FLAG</code><br />Clip (i.e., clamp) values less than min to be inside <code>[ min, max ]</code>, by setting values that are too low to the specified min value. If set, <code>--under-color</code> is not used to indicate values out of range.</dd>
+<dt><code>--over-color</code></dt><dd><code>TEXT=#00ffff</code><br />Color used to indicate values above the max value. Color can be specified in the format <code>#rrggbb</code> using hex values, or by web color names.</dd>
+<dt><code>--clip-over</code></dt><dd><code>FLAG</code><br />Clip (i.e., clamp) values greater than max to be inside <code>[ min, max ]</code>, by setting values that are too high to the specified max value. If set, <code>--over-color</code> is not used to indicate values out of range.</dd>
+<dt><code>--clip</code></dt><dd><code>FLAG</code><br />Clip (i.e., clamp) values to be inside <code>[ min, max ]</code>, by setting values outside of that interval to the nearest boundary of it. This option is a shortcut to set <code>--clip-under</code> and <code>--clip-over</code> at once.</dd>
+<dt><code>--color-normalization</code></dt><dd><code>TEXT:{linear,logarithmic}=linear</code><br />To create the cathedral plot, the value of each pixel needs to be translated into a color, by mapping from the range of values into the range of the color map. This translation can be done as a simple linear transform, or logarithmic, so that low values can be distinguished with more detail.</dd>
+<dt><code>--min-value</code></dt><dd><code>FLOAT=nan</code><br />As an alternative to determining the range of values automatically, the range limits can be set explicitly. This allows for instance to cap the visualization in cases of outliers that would otherwise hide detail in the lower values. Any value that is below the min specified here will then be mapped to the <code>under</code> color, or clipped to the lowest value in the color map.</dd>
+<dt><code>--max-value</code></dt><dd><code>FLOAT=nan</code><br />See <code>--min-value</code>; this is the equivalent upper limit of values.Any value that is above the max specified here will then be mapped to the <code>over</code> color, or be clipped to the highest value in the color map.</dd>
+</dl>
+
+## Output
+
+<dl>
+<dt><code>--out-dir</code></dt><dd><code>TEXT=.</code><br />Directory to write files to</dd>
+<dt><code>--file-prefix</code></dt><dd><code>TEXT</code><br />File prefix for output files. Most grenedalf commands use the command name as the base name for file output. This option amends the base name, to distinguish runs with different data.</dd>
+<dt><code>--file-suffix</code></dt><dd><code>TEXT</code><br />File suffix for output files. Most grenedalf commands use the command name as the base name for file output. This option amends the base name, to distinguish runs with different data.</dd>
+</dl>
+
+## Global Options
+
+<dl>
+<dt><code>--allow-file-overwriting</code></dt><dd><code>FLAG</code><br />Allow to overwrite existing output files instead of aborting the command.</dd>
+<dt><code>--verbose</code></dt><dd><code>FLAG</code><br />Produce more verbose output.</dd>
+<dt><code>--threads</code></dt><dd><code>UINT</code><br />Number of threads to use for calculations. If not set, we guess a reasonable number of threads, by looking at the environmental variables (1) <code>OMP_NUM_THREADS</code> (OpenMP) and (2) <code>SLURM_CPUS_PER_TASK</code> (slurm), as well as (3) the hardware concurrency, taking hyperthreads into account, in the given order of precedence.</dd>
+<dt><code>--log-file</code></dt><dd><code>TEXT</code><br />Write all output to a log file, in addition to standard output to the terminal.</dd>
+</dl>
+
+
+# Citation
+
+When using this method, please do not forget to cite
+
+> Lucas Czech, Jeffrey Spence, Moises Exposito-Alonso.
+> **grenedalf: population genetic statistics for the next generation of pool sequencing.**
+> *arXiv*, 2023.
+> doi:[10.48550/arXiv.2306.11622](https://doi.org/10.48550/arXiv.2306.11622)
