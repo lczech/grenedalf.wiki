@@ -7,10 +7,10 @@ However, being written in C++, grenedalf is much faster and needs less memory fo
 
 ## General usage
 
-Most of the options are listed in the same order in which they are applied. That way, the list of options can be read top to bottom, to see what is happening to the flow of data at each point. We here walk through the options in that order as well.
-
   * [Build instructions](../wiki/Build-instructions)
+  * [Overview](../wiki/Overview)
   * [Input formats](../wiki/Input-formats)
+  * [Filtering](../wiki/Filtering)
   * [Windowing](../wiki/Windowing)
 
 ## Command Line Interface
