@@ -16,15 +16,17 @@ For completeness, we support (m)pileup files, although we do not recommend to us
 
 This simple format has been suggested by PoPoolation2, see [here](https://sourceforge.net/p/popoolation2/wiki/Manual/), as a space-efficient and very fast format for pooled data. It simply contains the nucleotide base counts for each pooled sample at each position in the genome:
 
+ - Column 1: reference chromosome/contig
+ - Column 2: position on the reference chromosome/contig
+ - Column 3: reference base
+ - Columns 4...: base counts for all populations in the form `A:T:C:G:N:D`, with `N` being "any" base, and `D` being deletions.
+
+For example:
+
     2L  79  G   0:0:0:15:0:0    0:0:0:38:0:0
     2L  80  A   12:0:0:0:0:0    38:0:0:0:0:0
     2L  81  A   14:0:0:0:0:0    43:0:0:0:0:0
     2L  82  A   14:0:0:0:0:0    42:0:0:0:0:0
-
- - Column 1: reference chromosome/contig
- - Column 2: position on the reference chromosome/contig
- - Column 3: reference base
- - Columns 4...: base counts for all populations in the form `A:T:C:G:N:D`, with `N` being "any" base, and `D` being deletions
 
 Note that the numbers are counts, although PoPoolation2 refers to them as "allele frequencies". Typically, when converting sam/bam/cram to sync, these counts simply represent the number of reads that have that particular base at the position in the genome. This implies that the total coverage per position is simply the sum of the `ATCG` counts in the sync format.
 
@@ -49,9 +51,9 @@ At minimum, the table needs to contain a column for the chromosome name, and one
 
 Then, the actual per-sample data columns need to be provided:
 
- - In the simplest case, the table can provide reference and alternative count columns for each sample, again simply as count data similar to the sync format. 
- - Alternatively, a reference count and the coverage of the sample can be provided, in which case the alternative count is their difference, or the other way round (alternative and coverage counts). 
- - Furthermore, instead of counts, a frequency can be provided (either of the reference or alternative allele, see `--frequency-table-freq-is-ref`), along with a coverage column. This allows us to compute reference and alternative counts again. 
+ - In the simplest case, the table can provide reference and alternative count columns for each sample, again simply as count data similar to the sync format.
+ - Alternatively, a reference count and the coverage of the sample can be provided, in which case the alternative count is their difference, or the other way round (alternative and coverage counts).
+ - Furthermore, instead of counts, a frequency can be provided (either of the reference or alternative allele, see `--frequency-table-freq-is-ref`), along with a coverage column. This allows us to compute reference and alternative counts again.
  - Lastly, if only a frequency column per sample is provided, that is, in the absence of a coverage column, we instead simply multiply the frequency by a large number (at the time of writing, we use 1,000,000 by default, see `--frequency-table-cov-factor`) to convert to counts. Obviously, this default coverage is higher than to be expected in any realistic data, but is meant to capture frequencies without losing too much precision due to the conversion to integer counts. It is of course more meaningful to use the actual coverage, if available. Hence, when using this format, it is important to check that the statistic does not depend on coverage - if so, it might be better to set a lower coverage factor that is more realistic. This whole approach is a workaround to use, for instance, HAF-pipe ([article](https://doi.org/10.1534/g3.119.400755), [code](https://github.com/petrov-lab/HAFpipe-line)), see below for details.
 
 All these columns need to be specified by a header line, so that we can interpret the values of each column correctly. The columns need to be separated by the `--frequency-table-separator-char`, which defaults to comma. Here are some exemplary header lines:
