@@ -1,12 +1,14 @@
 Many statistics are typically computed within windows along the genome. We offer several window types, which should be sufficient for any type of analysis.
 
-# Sliding interval window
+# Window types
 
-This is the classical approach, where each window has a fixed length of genomic coordinates (positions on the genome). The window width and the stride (how far to move with each window) can be configured as needed. This is hence independent of the actual data - missing data, invariant positions, etc, will simply be part of the windows as they come in the data. 
+## Sliding interval window
+
+This is the classical approach, where each window has a fixed length of genomic coordinates (positions on the genome). The window width and the stride (how far to move with each window) can be configured as needed. This is hence independent of the actual data - missing data, invariant positions, etc, will simply be part of the windows as they come in the data.
 
 When a reference genome `fasta`, `dict`, or `fai` file is given, the chromosome lengths from there will be used, so that intervals at the end of chromosomes, where there might be missing data, are still constructed properly. Without such reference, we can not distinguish missing data from the end of the chromosome, and just stop with the windows whenever the data ends.
 
-# Queue window
+## Queue window
 
 This is also a sliding window approach, but instead of fixed window lengths along the chromosome, it uses a fixed number of positions in each window. For instance, each window then contains the same number of relevant positions (typically SNPs), independently of how far across these are spread out across the chromosome.
 
@@ -21,18 +23,34 @@ Note that the selection of which positions are relevant here (the `x` positions)
 
 This also means that the window positions along the genome will vary depending on the input. For instance, adding another population sample to the input might introduce new SNP positions that were invariant in the previous samples. In particular when running analyses on multiple samples, it hence makes sense to analyze all of them at once, in order to make sure that the same window boundaries are used for all of them.
 
-# Single positions
+## Single positions
 
 This simply treats each position of the input as a "window" of size 1. This is hence equivalent to not using windows at all, and instead compute statistics per position. Depending on the filter settings, this might visit every position in the genome, or only those that have data, or only those that also pass all filter settings.
 
-# Region windows
+## Region windows
 
-This is the most flexible approach, where the user defines the windows via some file, typically containing one window position per line (chromosome and start and end position of the window). These regions can be nested or overlapping as needed. The statistics are then computed for each such defined region, which for instance can be genes, LD-blocks, etc, depending on the analysis needs. With this approach, any a-typical use case that is not covered by the other window approaches can be achieved.
+This is the most flexible approach, where the user defines the windows via some file, typically containing one window per line (chromosome and start and end position of the window). These regions can be nested or overlapping as needed. The statistics are then computed for each such defined region, which for instance can be genes, LD-blocks, etc, depending on the analysis needs. With this approach, any a-typical use case that is not covered by the other window approaches can be achieved.
 
-# Chromosomes and Genome
+## Chromosomes and Genome
 
 These two window types simply treat whole chromosomes, or the whole genome, as large windows. That is, they compute a single value of the statistic either per chromosome, for one value for the whole genome.
 
-# Memory requirements
+## Memory requirements
 
 The `sliding`, `queue`, and `regions` window types need to keep data in memory on the order of the window size, to allow for strides smaller than the window size and overlapping regions to work in one pass through the data. On the other hand, the `single`, `chromosomes`, and `genome` window types only keep some small buffer of data in memory for speed, so that we never exceed typically available memory, even when processing whole genomes for many samples.
+
+# Window averaging policy
+
+When computing statistics such as diversity metrics or FST in windows, we often want to compute an average across each window. Data might have positions that are missing, have low read depth, fail some other filter, or simply might only consist of the SNP data itself, if some SNP calling was applied before and only those positions are available in the input.
+
+For each of these scenarios, we need a fitting strategies for how to meaningfully compute the per-site average across windows.
+
+  - Window length: Simply use the window length as the denominator for the average. This hence does not depend on the data, and might underestimate the metric in regions with low coverage and missing data.
+  - Available loci: This uses the count of all positions for which there was data in the input (unless it was completely removed by a region filter), independent of whether they passed the filters or are SNPs. This can be useful when SNP calling was applied beforehand, so that only those positions are available in the input.
+  - Valid loci: This uses the number of valid or "good" loci in the input, i.e., all positions that passed the numerical filters and are thus considered to have sufficient read depth, minimum counts, etc. That is, these positions are of high quality, and include both the SNPs and the invariant positions. In the absence of any particular circumstances, this is the recommended option for input that contains data for all positions (such as `sam`/`bam` files). This can also be used in combination with a mask file, in order to specify loci that are to be considered valid, even in the absence of actual data in the input.
+  - Valid SNPs: Only use the number of SNPs as the denominator for the averaging. This will overestimate the average, as it does not take the invariant high quality positions into account. Nonetheless, this can be useful for some types of input data - but it should be kept in mind that the resulting values are an overestimate.
+  - Absolute sum: This policy does not apply any averaging across the window, and simply yields the sum of the per-site values. This is useful if none of the other available options is fitting, so that the user can compute an average as needed later.
+
+In a sense, the options from top to bottom are decreasing the denominator for the averaging, and hence tend to go from underestimation to overestimation. Depending on the input data and research question, there should hence be a policy that fits the analysis needs.
+
+The commands that compute window averages, such as [`diversity`](../wiki/Subcommand:-diversity) and [`fst`](../wiki/Subcommand:-fst) require this option to be provided, in order to enforce correct usage.
