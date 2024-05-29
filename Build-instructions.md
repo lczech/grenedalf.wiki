@@ -1,6 +1,12 @@
-We recommend to first try the pre-compiled binaries of the latest [Release](https://github.com/lczech/grenedalf/releases), by downloading the binary for your system from the "Assets" list below the release. If that does not work, grenedalf can be build from source as follows.
+# Pre-compiled binaries
 
-Build system requirements:
+We recommend to first try the pre-compiled binaries of the latest [Release](https://github.com/lczech/grenedalf/releases), by downloading the binary for your system from the "Assets" list below the release.
+
+# Build from source
+
+If the above binaries do not work, grenedalf can be build from source as follows. All of the below is a pretty standard workflow that should hopefully work on Mac or Linux system.
+
+## Requirements
 
   * [Make](https://www.gnu.org/software/make/), [autotools](https://en.wikipedia.org/wiki/GNU_Autotools)
     (i.e., `autoconf` and `automake`), and [CMake](https://cmake.org/) 3.1 or higher.
@@ -13,8 +19,9 @@ Build system requirements:
     Usually, they should already be available on Unix/Linux/MacOS systems though.
     We include them below anyway, just in case.
 
-These all are typical build tools which should be available for any Unix/Linux/MacOS system.
-To install these, run:
+These all are typical build tools which should readily be available for any Unix/Linux/MacOS system.
+
+In case that they are not available on your system yet, to install them, run:
 
   * On MacOS with [homebrew](https://brew.sh/):
     ~~~.sh
@@ -32,16 +39,18 @@ To install these, run:
 This works in our [CI tests](https://github.com/lczech/grenedalf/actions);
 if it does not work for you, please open an [issue](https://github.com/lczech/grenedalf/issues).
 
+## Compile
+
 Then, to build grenedalf on your machine, run:
 
 ~~~.sh
 git clone --recursive https://github.com/lczech/grenedalf.git
 cd grenedalf
-make
+make -j 4
 ~~~
 
-You can also use the green "Code" button [on the main page of the repository](https://github.com/lczech/grenedalf) or
-[click here](https://github.com/lczech/grenedalf/archive/master.zip) to download the source
-as a zip. Unpack, and call `make` in the main directory to build everything.
+You can also use the green "Code" button [on the main page of the repository](https://github.com/lczech/grenedalf) or [click here](https://github.com/lczech/grenedalf/archive/master.zip) to download the source as a zip. Unpack, and call `make` in the main directory to build everything.
+
+The above will give you the latest `main` branch of grenedalf. If you instead prefer a release version, so that you have a more stable point of reference, please download the "Source code" of the [Release](https://github.com/lczech/grenedalf/releases) you want, unpack, and call `make` in that directory.
 
 After building, the executable is stored in the `bin` directory, and can be used as documented in the [Wiki](https://github.com/lczech/grenedalf/wiki).
