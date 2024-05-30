@@ -8,6 +8,8 @@ The internal data representation of grenedalf is similar to the sync format (see
 
 We support all three file formats, with their typical idiosyncratic options, mostly following the approach of [samtools](https://www.htslib.org/). As these formats represent reads mapped against a reference genome, we convert them into our internal data structure of `ACGT` counts by simply tallying up the bases of each read at each position, for all reads and bases that pass the minimum quality thresholds (if provided).
 
+The advantage of `sam`/`bam`/`cram` files is that the usually contain the most "raw" state of the data after mapping, that comes with the fewest statistical assumptions on allele frequencies or variants. This is opposed to, e.g., VCF, which is often not adequate for pool sequence data. See below for details. Hence, using `sam`/`bam`/`cram` as input to grenedalf is a good place to start. We however recommend to convert those files to `sync` if multiple analyses are to be run on the same data, as the `sync` format is significantly faster to work with.
+
 # (m)pileup
 
 For completeness, we support (m)pileup files, although we do not recommend to use them. This is because generally, `sam`/`bam`/`cram` files are use to create (m)pileup files in the first place anyway, at lower storage costs, and with more flexibility in terms of the options. For instance, at the moment, we do not consider the mapping quality in (m)pileup files, meaning that low quality mappings need to be discarded in the `sam`/`bam`/`cram` to (m)pileup conversion step already.

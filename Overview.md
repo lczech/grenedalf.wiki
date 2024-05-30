@@ -12,6 +12,14 @@ In other words, our internal data representation consists of six counts (integer
 
 All downstream steps work on that count data. In most commands, we first apply [Filtering](../wiki/Filtering), for instance to subset the analysis to a certain region, or apply some numerical quality filters. See there also for an explanation of how we identify SNPs from these counts. Then, the data stream is potentially assembled into windows along the genome, in which the statistics are computed. See [Windowing](../wiki/Windowing) for details.
 
+# Output files
+
+Most commands offer options to specify the output file paths and names, namely `--out-dir`, `--file-prefix`, `--file-suffix`, and `--compress`. Generally, the command name (such as `fst`) is used as the base name for the output files, which are then stored at
+
+    <out-dir>/<file-prefix><base-name><file_suffix>.<ext>[.gz]
+
+using the correct extension in each case, as well as `.gz` if the output is compressed. The prefix and suffix hence allow to distinguish the output files for different input files.
+
 # Terminology
 
 We often use the terms "locus" and "position" in the genome interchangeably, and for some formats even refer to this as "coordinates". They are all used identically here, typically in form of a chromosome name followed by a position (`Chr:123`) or interval (`Chr:123-456`). Note that we always assume positions to start at 1, unless noted otherwise (which is for instance the case for the `BED` file format).
