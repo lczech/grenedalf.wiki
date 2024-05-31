@@ -154,7 +154,6 @@ Documentation for grenedalf v0.4.0-beta
 <dt><code>--no-theta-watterson</code></dt><dd><code>FLAG</code><br />Do not compute or output Theta Watterson. Note that if Tajima's D is computed, we also need to compute the two thetas, but will then not print them in the output.</dd>
 <dt><code>--no-tajima-d</code></dt><dd><code>FLAG</code><br />Do not compute Tajmias' D.</dd>
 <dt><code>--no-extra-columns</code></dt><dd><code>FLAG</code><br />Do not output the extra columns containing counts for each position and sample pair that summarize the effects of the filtering. Only the window coordinates and the fst values are printed in that case.</dd>
-<dt><code>--popoolation-format</code></dt><dd><code>FLAG  Excludes: --separator-char --na-entry</code><br />If set, instead of writing one output table for all measures and all samples, write the results in separate files for each sample and for each measure of Theta Pi, Theta Watterson, and Tajima's D, following the format of PoPoolation.</dd>
 </dl>
 
 ## Formatting
@@ -162,6 +161,7 @@ Documentation for grenedalf v0.4.0-beta
 <dl>
 <dt><code>--separator-char</code></dt><dd><code>TEXT:{comma,tab,space,semicolon}=comma Excludes: --popoolation-format</code><br />Separator char between fields of output tabular data.</dd>
 <dt><code>--na-entry</code></dt><dd><code>TEXT=nan Excludes: --popoolation-format</code><br />Set the text to use in the output for n/a and NaN entries (e.g., resulting from positions with no counts, or windows with no variants). This is useful to match formatting expectations of downstream software.</dd>
+<dt><code>--popoolation-format</code></dt><dd><code>FLAG  Excludes: --separator-char --na-entry</code><br />If set, instead of writing one output table for all measures and all samples, write the results in separate files for each sample and for each measure of Theta Pi, Theta Watterson, and Tajima's D, following the format of PoPoolation.</dd>
 </dl>
 
 ## Output
