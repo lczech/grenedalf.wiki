@@ -4,10 +4,10 @@
 
 **Required options:**
 
-  * `--coverages`
+  * `--read-depths`
   * `--length`
 
-Documentation for grenedalf v0.3.0
+Documentation for grenedalf v0.4.0-beta
 
 # Options
 
@@ -21,7 +21,7 @@ Documentation for grenedalf v0.3.0
 ## Samples
 
 <dl>
-<dt><code>--coverages</code></dt><dd><code>TEXT</code><br /><strong>Required.</strong> Coverages of the samples to simulate, as a comma- or tab-separated list. The coverage of each sample is used at the total count per position to randomly distribute across nucleotides. Per sample, the list can either contain a single number, which will be used as the coverage for that sample at each position, or it can be two numbers separated by a slash, which will be used as min/max to generate random coverage at each position. The length of this list is also used to determine the number of samples to simulate.</dd>
+<dt><code>--read-depths</code></dt><dd><code>TEXT</code><br /><strong>Required.</strong> Read depths of the samples to simulate, as a comma- or tab-separated list. The read depth of each sample is used at the total count per position to randomly distribute across nucleotides. Per sample, the list can either contain a single number, which will be used as the read depth for that sample at each position, or it can be two numbers separated by a slash, which will be used as min/max to generate random read depth at each position. The length of this list is also used to determine the number of samples to simulate.</dd>
 </dl>
 
 ## Genome

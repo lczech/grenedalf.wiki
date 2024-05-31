@@ -2,9 +2,9 @@
 
 **Usage:** `grenedalf citation [options]`
 
-Documentation for grenedalf v0.3.0
+Documentation for grenedalf v0.4.0-beta
 
-## Description
+# Description
 
 The auxiliary command prints references that need to be cited when using grenedalf. By default, it simply prints the grenedalf reference itself.
 

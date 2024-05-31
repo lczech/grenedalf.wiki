@@ -3,9 +3,9 @@ grenedalf is a collection of commands for working with population genetic data.
 Many commands in grenedalf are re-implementations of commands of the
 [PoPoolation](https://sourceforge.net/projects/popoolation/) and
 [PoPoolation2](https://sourceforge.net/projects/popoolation2/) tools.
-However, being written in C++, grenedalf is much faster and needs less memory for most of the tasks.
+However, being written in C++, grenedalf is much faster and needs less memory.
 
-## General usage
+# General usage
 
   * [Build instructions](../wiki/Build-instructions)
   * [Overview](../wiki/Overview)
@@ -13,7 +13,7 @@ However, being written in C++, grenedalf is much faster and needs less memory fo
   * [Filtering](../wiki/Filtering)
   * [Windowing](../wiki/Windowing)
 
-## Command Line Interface
+# Command Line Interface
 
 grenedalf is used via its command line interface, with commands for each task.
 The commands have the general structure:
@@ -21,7 +21,9 @@ The commands have the general structure:
 
     grenedalf <command> [options]
 
-### Commands
+Use `grenedalf --help` to get an overview of all commands, and use `grenedalf <command> --help` for the list of options of each command. The pages below also list these options, along with additional information on each command.
+
+# Commands
 
 | Command  | Description |
 | ----------- | ----------- |
