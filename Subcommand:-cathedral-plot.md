@@ -2,7 +2,7 @@
 
 **Usage:** `grenedalf cathedral-plot [options]`
 
-Documentation for grenedalf v0.4.0-beta
+Documentation for grenedalf v0.4.0
 
 # Description
 
