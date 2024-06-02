@@ -4,7 +4,7 @@ Many statistics are typically computed within windows along the genome. We offer
 
 ## Sliding interval window
 
-This is the classical approach, where each window has a fixed length of genomic coordinates (positions on the genome). The window width and the stride (how far to move with each window) can be configured as needed. This is hence independent of the actual data - missing data, invariant positions, etc, will simply be part of the windows as they come in the data.
+This is the classical approach, where each window has a fixed length of genomic coordinates (positions on the genome, in base pairs). The window width and the stride (how far to move with each window) can be configured as needed. This is hence independent of the actual data - missing data, invariant positions, etc, will simply be part of the windows as they come in the data.
 
 When a reference genome `fasta`, `dict`, or `fai` file is given, the chromosome lengths from there will be used, so that intervals at the end of chromosomes, where there might be missing data, are still constructed properly. Without such reference, we can not distinguish missing data from the end of the chromosome, and just stop with the windows whenever the data ends.
 
@@ -14,8 +14,8 @@ This is also a sliding window approach, but instead of fixed window lengths alon
 
 With `x` marking SNPs, and `-` marking either invariant or missing positions, and using a size of 2, we would for instance get the following windows:
 
-     ---x--x---x-xx---x-xx-x--x----x-x-x---x--
-     [     ][    ][   ][ ][   ][     ][      ]
+    ---x--x---x-xx---x-xx-x--x----x-x-x---x--
+    [     ][    ][   ][ ][   ][     ][      ]
 
 Each window contains 2 SNPs, as well as the data from the positions in front of each SNP. The last window then also contains the trail of non-SNP data. This way, each input position is used in exactly one window (at least for the default case where the stride is equal to the count).
 

@@ -6,7 +6,7 @@ First, samples can be renamed, for formats such as `sync` or `(m)pileup` that do
 
 Furthermore, we offer an option to group samples by merging their counts. This simple adds up the counts in each group, as if the underlying reads were first combined into one `fastq` file before mapping, or one combined `sam`/`bam` file after mapping. Note that this can lead to high read depth values, which might affect some statistics.
 
-NB: Our implementation of the `sync` format does support an annotation for sample names in a header row, see [Input formats: sync](../wiki/Input-formats#sync) for details. This is preferred to renaming the samples explicitly, as it keeps all relevant data consistent.
+NB: Our implementation of the `sync` format does support an annotation for sample names in a header row, see [Input: sync](../wiki/Input#sync) for details. This is preferred to renaming the samples explicitly, as it keeps all relevant data consistent.
 
 # Region filters
 
