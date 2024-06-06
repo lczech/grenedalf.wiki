@@ -6,13 +6,17 @@ The internal data representation of grenedalf is similar to the sync format (see
 
 # SAM/BAM/CRAM
 
-We support all three file formats, with their typical idiosyncratic options, mostly following the approach of [samtools](https://www.htslib.org/). As these formats represent reads mapped against a reference genome, we convert them into our internal data structure of `ACGT` counts by simply tallying up the bases of each read at each position, for all reads and bases that pass the minimum quality thresholds (if provided).
+We support all three file formats, `sam`/`bam`/`cram`, with their typical idiosyncratic options, mostly following the approach of [samtools](https://www.htslib.org/). As these formats represent reads mapped against a reference genome, we convert them into our internal data structure of `ACGT` counts by simply tallying up the bases of each read at each position, for all reads and bases that pass the minimum quality thresholds (if provided).
 
 The advantage of `sam`/`bam`/`cram` files is that the usually contain the most "raw" state of the data after mapping, that comes with the fewest statistical assumptions on allele frequencies or variants. This is opposed to, e.g., VCF, which is often not adequate for pool sequence data. See below for details. Hence, using `sam`/`bam`/`cram` as input to grenedalf is a good place to start. We however recommend to convert those files to `sync` if multiple analyses are to be run on the same data, as the `sync` format is significantly faster to work with.
+
+By default, we interpret all reads contained in a file as being one sample, and name that sample using the file base name (without directory and extensions). Hence, a file `/path/to/my-data.sam.gz` would result in a sample in grenedalf called `my-data`. If on the other hand the read groups that can be defined in these formats are important, use `--sam-split-by-rg` to split the reads by read groups, and name the samples according to the read group names.
 
 # (m)pileup
 
 For completeness, we support (m)pileup files, although we do not recommend to use them. This is because generally, `sam`/`bam`/`cram` files are use to create (m)pileup files in the first place anyway, at lower storage costs, and with more flexibility in terms of the options. For instance, at the moment, we do not consider the mapping quality in (m)pileup files, meaning that low quality mappings need to be discarded in the `sam`/`bam`/`cram` to (m)pileup conversion step already.
+
+As the format does not offer an internal way to naming samples, we simply use the file base name (without directory and extensions), appended by `.1` to `.n` for all samples contained the `mpileup` file. For instance, with `/path/to/my-data.mpileup`, the samples would be named `my-data.1` to `my-data.3`, for three samples. Use the `--rename-samples-file` table to rename those if needed for convenience.
 
 # sync
 
@@ -32,10 +36,12 @@ For example:
 
 Note that the numbers are counts, although PoPoolation2 refers to them as "allele frequencies". Typically, when converting sam/bam/cram to sync, these counts simply represent the number of reads that have that particular base at the position in the genome. This implies that the total read depth per position is simply the sum of the `ATCG` counts in the sync format.
 
-We furthermore support two extensions of the format that have not been part of the original specification:
+Similar to the `mpileup` above, the `sync` format does not offer an internal way to naming samples. By default, we here again also use the file base name (without directory and extensions), appended by `.1` to `.n` for all samples contained the `sync` file. For instance, with `/path/to/my-data.sync`, the samples would be named `my-data.1` to `my-data.3`, for three samples. Use the `--rename-samples-file` table to rename those if needed for convenience, or, better, the below extension, to provide proper sample names.
 
- - Header line in the format `#chr pos ref sample1 sample2 ...`, tab separated. The original format has no means of naming the samples. Using this format as the first line in the file allows to specify sample names (here, `sample1` and `sample2`). The names of the first three columns (`chr`, `pos`, `ref`) have to be exactly those.
- - Missing data entries in the format `.:.:.:.:.:.`, that is, each count replaced by a dot. The original sync format has no means of distinguishing missing data, and circumvented this by using 0 counts in positions where a sample did not have data, which is indistinguishable from, e.g., a sample where low counts have been filtered out. Note that (as of the time of writing) all values need to be dots, or none, i.e., it is not possible to only specify a particular base count as missing.
+We support two extensions of the format that have not been part of the original specification:
+
+  - Header line in the format `#chr pos ref sample1 sample2 ...`, tab separated. The original format has no means of naming the samples. Using this format as the first line in the file allows to specify sample names (here, `sample1` and `sample2`). The names of the first three columns (`chr`, `pos`, `ref`) have to be exactly those.
+  - Missing data entries in the format `.:.:.:.:.:.`, that is, each count replaced by a dot. The original sync format has no means of distinguishing missing data, and circumvented this by using 0 counts in positions where a sample did not have data, which is indistinguishable from, e.g., a sample where low counts have been filtered out. Note that (as of the time of writing) all values need to be dots, or none, i.e., it is not possible to only specify a particular base count as missing.
 
 In the current absence of more flexible pool-sequencing-specific file formats, we strongly suggest to convert `sam`/`bam` files to sync files when multiple analyses need to be run on pooled data. This is the most compact format, as we do not store every read and every base, but only their counts overall. Hence, this is by far the fastest file format to read with grenedalf, and we additionally support gzipped sync files, to safe storage space.
 
