@@ -110,7 +110,7 @@ With this, we obtain a whole-genome estimate of Theta Pi, Theta Watteron, and Ta
     --window-type regions
     --window-region 5:2676415-3676415
 
-to get the same result. That's the region our input has data for, and so computing a value for that region as a whole yields the same result here.
+to get the same result. That's the region our input has data for, and so computing a value for that region as a whole yields the same result here, when using `--window-average-policy valid-loci`. Note that different policies for how window averages are computed to obtain per-base diversity estimates can change this, as the full genome of course has a different window size than the limited region. See [Window averaging policy](../wiki/Windowing#window-averaging-policy) for details.
 
 # Calculate FST
 
