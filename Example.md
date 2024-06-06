@@ -49,6 +49,8 @@ We used the implementation of the first of these two, called [HAF-pipe](https://
 
 The outcome of running HAF-pipe is a set of frequency table files. In itself, the tool unfortunately creates a separate file for each chromosome. However, our implementation in grenepipe stitches these back together, and creates a table containing all chromosomes for the samples in one table. This is also the data that we use in the example here, in form of simple `csv` table files.
 
+The HAF-pipe output tables contain allele frequencies. In order to work with those in grenedalf, we need to convert them to integer counts instead, such as we are getting from counting base pairs at each position in a `sam` file. By default, if only provided with frequencies and no corresponding read depth or other information, our frequency table input processing simply multiplies the frequencies by 1,000,000 to turn them into counts of sufficient resolution. This is obviously higher than any realistic read depth, and just meant as a default to avoid loss of precision. With HAF-pipe, we can do better though: Using their [Effective Coverage Calculator](https://ec-calculator.shinyapps.io/shinyapp/), we can get an estimate of the effective coverage (what we call read depth here) of the tables. For our high-quality GrENE-net data, with a properly imputed founder VCF, and an original read depth in the input `bam` files of 14, for the first generation of the experiment, we get an effective read depth of 1,200. This will be useful later.
+
 # Subsetting
 
 In order to keep the size of this example manageable, we have subset the `bam` and the `csv` files to a region of 1 mio base pairs, centered on the Flowering Locus C (FLC) on chromosome 5, which is thought to be an important driver of differentiation seen in our experiment. The locus is at chromosome 5, 3173382-3179448 bp, see [here](https://www.arabidopsis.org/locus?name=At5g10140) for details on the locus.
@@ -103,7 +105,12 @@ To compute the diversity metrics, within the `example` directory, we run:
 
 We here provide the `sam` files via glob pattern matching (using the `*`) to the command. It is also possible to provide a directory instead, and all files with fitting extensions will be used.
 
-To run on the HAF-pipe tables instead, we simply need to replace the `--sam-path` with an appropriate `--frequency-table-path` instead. Note though that because our simple example directory mixes the data files with the `pool-sizes.csv` table, the latter could be confused by the option to be interpreted as an additional sample table when simply providing the whole directory. To avoid this, we generally do not recommend to mix different types of data or tables in the same directory, or to provide the files via some glob pattern matching instead, such as `--frequency-table-path ./MLFH*.csv.gz` to match the exact file names we want.
+To run on the HAF-pipe tables instead, we simply need to replace the `--sam-path` with an appropriate `--frequency-table-path` instead. Note though that because our simple example directory mixes the data files with the `pool-sizes.csv` table, the latter could be confused by the option to be interpreted as an additional sample table when simply providing the whole directory. To avoid this, we generally do not recommend to mix different types of data or tables in the same directory, or to provide the files via some glob pattern matching instead, such as `./MLFH*.csv.gz` to match the exact file names we want.
+
+Furthermore, as mentioned above, we want to use the proper effective coverage (aka read depth) of 1,200 when reading frequencies from HAF-pipe. Hence, we use the following options instead of `--sam-path` to read our HAF-pipe tables:
+
+    --frequency-table-path ./MLFH*.csv.gz
+    --frequency-table-depth-factor 1200
 
 With this, we obtain a whole-genome estimate of Theta Pi, Theta Watteron, and Tajima's D. Note that because our input only contained a region of chromosome 5, this is not a true whole genome value of course, but just limited to that region. Instead of using `--window-type genome` to just compute a single value for the whole genome (or rather, whole available input data), we could alternatively have supplied
 

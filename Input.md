@@ -61,15 +61,15 @@ At minimum, the table needs to contain a column for the chromosome name, and one
 
 Then, the actual per-sample data columns need to be provided:
 
- - In the simplest case, the table can provide reference and alternative count columns for each sample, again simply as count data similar to the sync format.
- - Alternatively, a reference count and the read depth of the sample can be provided, in which case the alternative count is their difference, or the other way round (alternative and read depth).
- - Furthermore, instead of counts, a frequency can be provided (either of the reference or alternative allele, see `--frequency-table-freq-is-ref`), along with a read depth column. This allows us to compute reference and alternative counts again.
- - Lastly, if only a frequency column per sample is provided, that is, in the absence of a read depth column, we instead simply multiply the frequency by a large number (at the time of writing, we use 1,000,000 by default, see `--frequency-table-cov-factor`) to convert to counts. Obviously, this default read depth is higher than to be expected in any realistic data, but is meant to capture frequencies without losing too much precision due to the conversion to integer counts. It is of course more meaningful to use the actual read depth, if available. Hence, when using this format, it is important to check that the statistic does not depend on read depth - if so, it might be better to set a lower read depth factor that is more realistic. This whole approach is a workaround to use, for instance, HAF-pipe ([article](https://doi.org/10.1534/g3.119.400755), [code](https://github.com/petrov-lab/HAFpipe-line)), see below for details.
+  - In the simplest case, the table can provide reference and alternative count columns for each sample, again simply as count data similar to the sync format.
+  - Alternatively, a reference count and the read depth of the sample can be provided, in which case the alternative count is their difference, or the other way round (alternative and read depth).
+  - Furthermore, instead of counts, a frequency can be provided (either of the reference or alternative allele, see `--frequency-table-freq-is-ref`), along with a read depth column. This allows us to compute reference and alternative counts again.
+  - Lastly, if only a frequency column per sample is provided, that is, in the absence of a read depth column, we instead simply multiply the frequency by a large number (at the time of writing, we use 1,000,000 by default, see `--frequency-table-cov-factor`) to convert to counts. Obviously, this default read depth is higher than to be expected in any realistic data, but is meant to capture frequencies without losing too much precision due to the conversion to integer counts. It is of course more meaningful to use the actual read depth, if available. Hence, when using this format, it is important to check that the statistic does not depend on read depth - if so, it might be better to set a lower read depth factor that is more realistic. This whole approach is a workaround to use, for instance, HAF-pipe ([article](https://doi.org/10.1534/g3.119.400755), [code](https://github.com/petrov-lab/HAFpipe-line)), see below for details.
 
 All these columns need to be specified by a header line, so that we can interpret the values of each column correctly. The columns need to be separated by the `--frequency-table-separator-char`, which defaults to comma. Here are some exemplary header lines:
 
- - `chromosome,position,reference,alternative,SampleA-reference-count,SampleA-alternative-count,...`
- - `chr,pos,ref,alt,sample1.freq,sample1.cov ...`
+  - `chromosome,position,reference,alternative,SampleA-reference-count,SampleA-alternative-count,...`
+  - `chr,pos,ref,alt,sample1.freq,sample1.cov ...`
 
 As noted above, by default we parse these header column names and guess their corresponding meaning. See the `--frequency-table-...` options for details on the default column names that we expect, and use these options to overwrite those if needed for your format.
 
