@@ -14,7 +14,7 @@ All downstream steps work on that count data. In most commands, we first apply [
 
 Finally, the statistics are computed on the windows assembled from the data stream. For details of these, please refer to the individual commands, as well as to our [publication](https://arxiv.org/abs/2306.11622) and in particular our [equations document](https://github.com/lczech/pool-seq-pop-gen-stats), where we derive the Pool-seq estimators for Theta Pi, Theta Watteron, Tajima's D, and several flavors of FST. If you are interested in additional statistics, please [let us know](https://github.com/lczech/grenedalf/issues).
 
-The results are then written to files as described in [Output](../wiki/Output). See there also for an explanation of the columns of the output tables.
+The results are then written to files as described in [Output](../wiki/Output). See there also for an explanation of the columns of the output tables. Lastly, we also provide an [Example](../wiki/Example) that works through a typical Evolve-and-Resequence Pool-sequencing data set.
 
 # Terminology
 

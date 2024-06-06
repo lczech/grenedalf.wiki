@@ -6,9 +6,8 @@
 
   * `--method`
   * `--pool-sizes`
-  * `--window-average-policy`
 
-Documentation for grenedalf v0.4.0
+Documentation for grenedalf v0.5.0
 
 # Description
 
@@ -33,6 +32,8 @@ the value matrix each time.
 Note that the command processes all given pairs of samples at the same time. We split the computation per chromosome, but for each chromosome, we need to keep data memory in the order of the number of variant
 positions. Hence, for a large number of samples, this can result in high memory usage. If that is the
 case, simply run this command individually on subsets of sample pairs.
+
+Also, we here do not account for missing data in the windows. That is, the pi values involved in the computation of FST are not normalized per window, and instead simply their sum is used to compute the Nei/Hudson estimators for each window. Properly accounting for missing data would entail to keep information on that during the computation per pixel as well, which we have opted not to implement at this time. As cathedral plots are meant as a visual explorative tool anyway, this should be okay. It will not make a large difference unless there is extremely uneven coverage between the samples. If you need this though, please [let us know](https://github.com/lczech/grenedalf/issues).
 
 # FST Cathedral Plots
 
@@ -183,7 +184,6 @@ revealing both broad structures and fine details. This results in the y-axis bei
 <dl>
 <dt><code>--method</code></dt><dd><code>TEXT:{unbiased-nei,unbiased-hudson}=unbiased-nei</code><br /><strong>Required.</strong> FST method to use for the computation: The unbiased pool-sequencing statistic in two variants, following the definition of Nei, and the definition of Hudson.</dd>
 <dt><code>--pool-sizes</code></dt><dd><code>TEXT</code><br /><strong>Required.</strong> Pool sizes for all samples that are used (not filtered out). Either <br />(1) a single pool size that is used for all samples, specified on the command line, or <br />(2) a path to a file that contains a comma- or tab-separated list of sample names and pool sizes, with one name/size pair per line, in any order of lines.</dd>
-<dt><code>--window-average-policy</code></dt><dd><code>TEXT:{window-length,available-loci,valid-loci,valid-snps,absolute-sum}</code><br /><strong>Required.</strong> Denominator to use when computing the average of a metric in a window: <br />(1) <code>window-length</code>: Simply use the window length, which likely underestimates the metric, in particular in regions with low coverage and high missing data.<br />(2) <code>available-loci</code>: Use the number of positions for which there was data at all, independent of all filter settings.<br />(3) <code>valid-loci</code>: Use the number of positions that passed all quality and numerical filters (that is, excluding the SNP-related filters). This uses all positions of high quality, and is the recommended policy when the input contains data for all positions.<br />(4) <code>valid-snps</code>: Use the number of SNPs only. This might overestimate the metric, but can be useful when the data only consists of SNPs.<br />(5) <code>absolute-sum</code>: Simply report the sum of the per-site values, with no averaging applied to it. This can be used to apply custom averaging later.</dd>
 <dt><code>--comparand</code></dt><dd><code>TEXT Excludes: --comparand-list</code><br />By default, statistics between all pairs of samples (that are not filtered) are computed. If this option is given a sample name however, only the pairwise statistics between that sample and all others (that are not filtered) are computed.</dd>
 <dt><code>--second-comparand</code></dt><dd><code>TEXT Needs: --comparand Excludes: --comparand-list</code><br />If in addition to <code>--comparand</code>, this option is also given a (second) sample name, only the statistics between those two samples are computed.</dd>
 <dt><code>--comparand-list</code></dt><dd><code>TEXT:FILE Excludes: --comparand --second-comparand</code><br />By default, statistics between all pairs of samples are computed. If this option is given a file containing comma- or tab-separated pairs of sample names (one pair per line) however, only these pairwise statistics are computed.</dd>

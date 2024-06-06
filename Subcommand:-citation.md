@@ -2,7 +2,7 @@
 
 **Usage:** `grenedalf citation [options]`
 
-Documentation for grenedalf v0.4.0
+Documentation for grenedalf v0.5.0
 
 # Description
 
