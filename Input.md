@@ -16,7 +16,7 @@ By default, we interpret all reads contained in a file as being one sample, and 
 
 For completeness, we support (m)pileup files, although we do not recommend to use them. This is because generally, `sam`/`bam`/`cram` files are use to create (m)pileup files in the first place anyway, at lower storage costs, and with more flexibility in terms of the options. For instance, at the moment, we do not consider the mapping quality in (m)pileup files, meaning that low quality mappings need to be discarded in the `sam`/`bam`/`cram` to (m)pileup conversion step already.
 
-As the format does not offer an internal way to naming samples, we simply use the file base name (without directory and extensions), appended by `.1` to `.n` for all samples contained the `mpileup` file. For instance, with `/path/to/my-data.mpileup`, the samples would be named `my-data.1` to `my-data.3`, for three samples. Use the `--rename-samples-file` table to rename those if needed for convenience.
+As the format does not offer an internal way to naming samples, we simply use the file base name (without directory and extensions), appended by `.1` to `.n` for all samples contained in the `mpileup` file. For instance, with `/path/to/my-data.mpileup`, the samples would be named `my-data.1` to `my-data.3`, for three samples. Use the `--rename-samples-file` table to rename those if needed for convenience.
 
 # sync
 
@@ -36,12 +36,14 @@ For example:
 
 Note that the numbers are counts, although PoPoolation2 refers to them as "allele frequencies". Typically, when converting sam/bam/cram to sync, these counts simply represent the number of reads that have that particular base at the position in the genome. This implies that the total read depth per position is simply the sum of the `ATCG` counts in the sync format.
 
-Similar to the `mpileup` above, the `sync` format does not offer an internal way to naming samples. By default, we here again also use the file base name (without directory and extensions), appended by `.1` to `.n` for all samples contained the `sync` file. For instance, with `/path/to/my-data.sync`, the samples would be named `my-data.1` to `my-data.3`, for three samples. Use the `--rename-samples-file` table to rename those if needed for convenience, or, better, the below extension, to provide proper sample names.
+Similar to the `mpileup` above, the `sync` format does not offer an internal way to naming samples. By default, we here again also use the file base name (without directory and extensions), appended by `.1` to `.n` for all samples contained in the `sync` file. For instance, with `/path/to/my-data.sync`, the samples would be named `my-data.1` to `my-data.3`, for three samples. Use the `--rename-samples-file` table to rename those if needed for convenience, or, better, the below extension, to provide proper sample names.
 
 We support two extensions of the format that have not been part of the original specification:
 
   - Header line in the format `#chr pos ref sample1 sample2 ...`, tab separated. The original format has no means of naming the samples. Using this format as the first line in the file allows to specify sample names (here, `sample1` and `sample2`). The names of the first three columns (`chr`, `pos`, `ref`) have to be exactly those.
   - Missing data entries in the format `.:.:.:.:.:.`, that is, each count replaced by a dot. The original sync format has no means of distinguishing missing data, and circumvented this by using 0 counts in positions where a sample did not have data, which is indistinguishable from, e.g., a sample where low counts have been filtered out. Note that (as of the time of writing) all values need to be dots, or none, i.e., it is not possible to only specify a particular base count as missing.
+
+When working with grenedalf, we recommend to make use of these extensions, in order to keep the relevant data close to the sample names, and to not lose information on missing data. For this reason, both extensions are by default activated in the [sync](../wiki/Subcommand:-sync) command that produces these files.
 
 In the current absence of more flexible pool-sequencing-specific file formats, we strongly suggest to convert `sam`/`bam` files to sync files when multiple analyses need to be run on pooled data. This is the most compact format, as we do not store every read and every base, but only their counts overall. Hence, this is by far the fastest file format to read with grenedalf, and we additionally support gzipped sync files, to safe storage space.
 
