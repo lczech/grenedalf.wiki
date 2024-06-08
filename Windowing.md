@@ -1,5 +1,7 @@
 Many statistics are typically computed within windows along the genome. We offer several window types, which should be sufficient for any type of analysis.
 
+Unless noted otherwise, all window measurements are measured in positions (i.e., base pairs) along chromosomes. For instance, a window Chr1:123-456 would express the window from positions 123 to 456, both inclusive, and starting to count at 1 for the first base pair, on chromosome Chr1.
+
 # Window types
 
 ## Sliding interval window
