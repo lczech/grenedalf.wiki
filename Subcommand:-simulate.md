@@ -7,7 +7,7 @@
   * `--read-depths`
   * `--length`
 
-Documentation for grenedalf v0.5.0
+Documentation for grenedalf v0.5.2
 
 # Options
 

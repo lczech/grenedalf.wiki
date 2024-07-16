@@ -2,7 +2,7 @@
 
 **Usage:** `grenedalf cathedral-plot [options]`
 
-Documentation for grenedalf v0.5.0
+Documentation for grenedalf v0.5.2
 
 # Description
 
@@ -77,9 +77,9 @@ Our internal interpolation between colors to create a gradient (currently) is do
 <dl>
 <dt><code>--color-list</code></dt><dd><code>TEXT=inferno</code><br />List of colors to use for the palette. Can either be the name of a color list, a file containing one color per line, or an actual comma-separated list of colors. Colors can be specified in the format <code>#rrggbb</code> using hex values, or by web color names.</dd>
 <dt><code>--reverse-color-list</code></dt><dd><code>FLAG</code><br />If set, the order of colors of the <code>--color-list</code> is reversed.</dd>
-<dt><code>--under-color</code></dt><dd><code>TEXT=#ff00ff</code><br />Color used to indicate values below the min value. Color can be specified in the format <code>#rrggbb</code> using hex values, or by web color names.</dd>
+<dt><code>--under-color</code></dt><dd><code>TEXT=#00ffff</code><br />Color used to indicate values below the min value. Color can be specified in the format <code>#rrggbb</code> using hex values, or by web color names.</dd>
 <dt><code>--clip-under</code></dt><dd><code>FLAG</code><br />Clip (i.e., clamp) values less than min to be inside <code>[ min, max ]</code>, by setting values that are too low to the specified min value. If set, <code>--under-color</code> is not used to indicate values out of range.</dd>
-<dt><code>--over-color</code></dt><dd><code>TEXT=#00ffff</code><br />Color used to indicate values above the max value. Color can be specified in the format <code>#rrggbb</code> using hex values, or by web color names.</dd>
+<dt><code>--over-color</code></dt><dd><code>TEXT=#ff00ff</code><br />Color used to indicate values above the max value. Color can be specified in the format <code>#rrggbb</code> using hex values, or by web color names.</dd>
 <dt><code>--clip-over</code></dt><dd><code>FLAG</code><br />Clip (i.e., clamp) values greater than max to be inside <code>[ min, max ]</code>, by setting values that are too high to the specified max value. If set, <code>--over-color</code> is not used to indicate values out of range.</dd>
 <dt><code>--clip</code></dt><dd><code>FLAG</code><br />Clip (i.e., clamp) values to be inside <code>[ min, max ]</code>, by setting values outside of that interval to the nearest boundary of it. This option is a shortcut to set <code>--clip-under</code> and <code>--clip-over</code> at once.</dd>
 <dt><code>--color-normalization</code></dt><dd><code>TEXT:{linear,logarithmic}=linear</code><br />To create the cathedral plot, the value of each pixel needs to be translated into a color, by mapping from the range of values into the range of the color map. This translation can be done as a simple linear transform, or logarithmic, so that low values can be distinguished with more detail.</dd>
