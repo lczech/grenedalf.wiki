@@ -4,6 +4,7 @@ This one-pass approach necessitates the data to be sorted by genome coordinates.
 
 The internal data representation of grenedalf is similar to the sync format (see below), in that we store nucleotide base counts for all four bases `ACGT` per sample and position in the genome. This allows multiallelic SNPs to be considered, which would not be possible with a simple reference vs alternative (or major vs minor) allele frequency. Thus, any of the file formats below is internally converted to a simple count of nucleotide bases.
 
+
 # SAM/BAM/CRAM
 
 We support all three file formats, `sam`/`bam`/`cram`, with their typical idiosyncratic options, mostly following the approach of [samtools](https://www.htslib.org/). As these formats represent reads mapped against a reference genome, we convert them into our internal data structure of `ACGT` counts by simply tallying up the bases of each read at each position, for all reads and bases that pass the minimum quality thresholds (if provided).
@@ -12,11 +13,13 @@ The advantage of `sam`/`bam`/`cram` files is that the usually contain the most "
 
 By default, we interpret all reads contained in a file as being one sample, and name that sample using the file base name (without directory and extensions). Hence, a file `/path/to/my-data.sam.gz` would result in a sample in grenedalf called `my-data`. If on the other hand the read groups that can be defined in these formats are important, use `--sam-split-by-rg` to split the reads by read groups, and name the samples according to the read group names.
 
+
 # (m)pileup
 
 For completeness, we support (m)pileup files, although we do not recommend to use them. This is because generally, `sam`/`bam`/`cram` files are use to create (m)pileup files in the first place anyway, at lower storage costs, and with more flexibility in terms of the options. For instance, at the moment, we do not consider the mapping quality in (m)pileup files, meaning that low quality mappings need to be discarded in the `sam`/`bam`/`cram` to (m)pileup conversion step already.
 
 As the format does not offer an internal way to naming samples, we simply use the file base name (without directory and extensions), appended by `.1` to `.n` for all samples contained in the `mpileup` file. For instance, with `/path/to/my-data.mpileup`, the samples would be named `my-data.1` to `my-data.3`, for three samples. Use the `--rename-samples-file` table to rename those if needed for convenience.
+
 
 # sync
 
@@ -47,6 +50,7 @@ When working with grenedalf, we recommend to make use of these extensions, in or
 
 In the current absence of more flexible pool-sequencing-specific file formats, we strongly suggest to convert `sam`/`bam` files to sync files when multiple analyses need to be run on pooled data. This is the most compact format, as we do not store every read and every base, but only their counts overall. Hence, this is by far the fastest file format to read with grenedalf, and we additionally support gzipped sync files, to safe storage space.
 
+
 # VCF/BCF
 
 For completeness, we support to read VCF files. This is meant for use cases where a variant caller has been used on pooled populations to create calls for each pool. That is, each sample in the VCF represents a whole pool of individuals. This hence differs from the originally intended use case of the format. As the VCF was developed for individuals, and not for pools, we strongly recommend to not use it for this purpose. Having a VCF of pooled data typically means that some form of variant caller has been used, of which most are not suitable for pool sequencing data in the first place. We generally find that callers that were developed for diploid (or some low ploidy) individuals do not work well for pool data by simply using, e.g., the pool size as the ploidy. The statistical assumptions made by typical variant callers are broken for pooled data, and hence the calls are not necessarily proper. See [here](https://www.biorxiv.org/content/10.1101/2022.02.02.477408v2.abstract) for our examination of this.
@@ -54,6 +58,7 @@ For completeness, we support to read VCF files. This is meant for use cases wher
 Still, we offer this input in case some tool has been used that produces reasonable pool sequencing variant calls. When reading VCF, grenedalf treats each column (each sample) of the file as one pool of individuals Then, the `AD` (alleleic depth) FORMAT field for the reference and alternative allele of each sample is then used to determine the counts of the reference vs alternative(s) for each pool.
 
 Note: In case that some pool-sequencing-specific variant caller outputs a VCF that does not store the relevant data in the `AD` FORMAT field, please let us know by [opening an issue](https://github.com/lczech/grenedalf/issues), so that we can include support for that format as well.
+
 
 # Frequency tables
 
@@ -76,6 +81,8 @@ All these columns need to be specified by a header line, so that we can interpre
 As noted above, by default we parse these header column names and guess their corresponding meaning. See the `--frequency-table-...` options for details on the default column names that we expect, and use these options to overwrite those if needed for your format.
 
 Note that because this table format only offers ref vs alt counts/frequencies, it can only be used for biallelic SNP data. If more than one alternative needs to be considered, use the sync format instead.
+Lastly, missing values can be specified via `.`, `na`, or `nan` in the table by default. For a different value to be used as a marker for missing data, see the `--frequency-table-missing-value` option.
+
 
 # HAF-pipe allele frequencies
 
