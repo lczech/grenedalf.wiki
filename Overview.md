@@ -18,6 +18,12 @@ The results are then written to files as described in [Output](../wiki/Output). 
 
 # Terminology
 
+## Locus / Position / Coordinate
+
 We often use the terms "locus" and "position" in the genome interchangeably, and for some formats even refer to this as "coordinates". They are all used identically here, typically in form of a chromosome name followed by a position (`Chr:123`) or interval (`Chr:123-456`). We always measure positions and intervals along the genome in base pairs. Furthermore, we always assume positions on each chromosome to start at 1, unless noted otherwise (which is for instance the case for the `BED` file format).
 
-In order to avoid confusion, we have decided to use the term "read depth" throughout to mean the number of reads that are present at a particular position in the genome. Most often in our context, this number is used as a per-position read depth, in which case it usually indicates the number of bases (in `ACGT`) that are present at that position (see above) and hence used to compute the reference and alternative counts/frequencies. This is opposed to the ambiguous term "coverage", which is instead used by PoPoolation and npstat for this number. However, this might lead to confusion about whether this is meant to indicate "coverage depth" (that is, what we call "read depth" here) or "coverage breadth" (how many positions of the genome have some coverage). Ideally, we would even want to distinguish the average depth (e.g., 30X "coverage depth"), from the specific "read depth" at a particular locus. As we only have the latter use case here, we have hence decided to simply use "read depth" throughout for this number.
+## Read Depth / Coverage
+
+In order to avoid confusion, we have decided to use the term "read depth" throughout to mean the number of reads that are present at a particular position in the genome. Most often in our context, this number is used to indicate the per-position read depth, that is, the number of bases (in `ACGT`) that are present at that position and hence used to compute the reference and alternative counts/frequencies, as described above.
+
+This is opposed to the ambiguous term "coverage", which is instead used by PoPoolation and npstat for this number. However, this might lead to confusion about whether this is meant to indicate "coverage depth" (what we call "read depth" here) or "coverage breadth" (how many positions of the genome have some coverage). Ideally, we would even want to distinguish a third meaning, the average depth (e.g., 30X "coverage depth"), from the specific "read depth" at a particular locus. As we only have the latter use case in grenedalf, we have hence decided to use "read depth" as the term for the per-position number of reads (or bases).
