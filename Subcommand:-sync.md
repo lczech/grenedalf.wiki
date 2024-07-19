@@ -12,7 +12,7 @@ This format is the fastest to parse in grenedalf, so we recommend to convert any
 
 Alternatively, the created `sync` files can serve as a simple format that can be parsed externally with not too much effort, and hence is a simple way to obtain base counts for all nucleotides in `ACGT` for the input data.
 
-See the [Settings](../wiki/Input#settings) for options specific to this command.
+See the [Settings](../wiki/Subcommand:-sync#settings) for options specific to this command.
 # Options
 
 ## Input SAM/BAM/CRAM
