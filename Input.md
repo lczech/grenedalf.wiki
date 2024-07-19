@@ -32,10 +32,10 @@ This simple format has been suggested by PoPoolation2, see [here](https://source
 
 For example:
 
-    2L  79  G   0:0:0:15:0:0    0:0:0:38:0:0
-    2L  80  A   12:0:0:0:0:0    38:0:0:0:0:0
-    2L  81  A   14:0:0:0:0:0    43:0:0:0:0:0
-    2L  82  A   14:0:0:0:0:0    42:0:0:0:0:0
+    Chr1  79  G   0:0:0:15:0:0    0:0:0:38:0:0
+    Chr1  80  A   12:0:0:0:0:0    38:0:0:0:0:0
+    Chr1  81  A   14:0:0:0:0:0    43:0:0:0:0:0
+    Chr1  82  A   14:0:0:0:0:0    42:0:0:0:0:0
 
 Note that the numbers are counts, although PoPoolation2 refers to them as "allele frequencies". Typically, when converting sam/bam/cram to sync, these counts simply represent the number of reads that have that particular base at the position in the genome. This implies that the total read depth per position is simply the sum of the `ATCG` counts in the sync format.
 
