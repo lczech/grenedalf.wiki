@@ -2,9 +2,13 @@
 
 We recommend to first try the pre-compiled binaries of the latest [Release](https://github.com/lczech/grenedalf/releases), by downloading the binary for your system from the "Assets" list below the release.
 
+# Bioconda
+
+We also made grenedalf available on [bioconda](https://anaconda.org/bioconda/grenedalf). At the time of writing, this only works for Linux systems though.
+
 # Build from source
 
-If the above binaries do not work, grenedalf can be build from source as follows. All of the below is a pretty standard workflow that should hopefully work on Mac or Linux system.
+If the above binaries do not work, or if you want to guarantee maximum performance, grenedalf can be build from source as follows. All of the below is a pretty standard workflow that should hopefully work on Mac or Linux system (including computer clusters).
 
 ## Requirements
 
