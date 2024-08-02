@@ -1,3 +1,7 @@
+<table border="0">
+<tr>
+<td width="441" valign="top">
+
 **Synopsis:** Create a file with simulated random frequency data.
 
 **Usage:** `grenedalf simulate [options]`
@@ -7,7 +11,25 @@
   * `--read-depths`
   * `--length`
 
-Documentation for grenedalf v0.5.2
+Documentation for grenedalf v0.6.0
+
+</td>
+<td width="441" valign="top">
+
+**Table of contents:**
+
+  * [Options](#options)
+      * [Settings](#settings)
+      * [Samples](#samples)
+      * [Genome](#genome)
+      * [Pileup](#pileup)
+      * [Output](#output)
+      * [Global Options](#global-options)
+  * [Citation](#citation)
+
+</td>
+</tr>
+</table>
 
 # Options
 
@@ -54,9 +76,9 @@ Documentation for grenedalf v0.5.2
 ## Global Options
 
 <dl>
-<dt><code>--allow-file-overwriting</code></dt><dd><code>FLAG</code><br />Allow to overwrite existing output files instead of aborting the command.</dd>
+<dt><code>--allow-file-overwriting</code></dt><dd><code>FLAG</code><br />Allow to overwrite existing output files instead of aborting the command. By default, we abort if any output file already exists, to avoid overwriting by mistake.</dd>
 <dt><code>--verbose</code></dt><dd><code>FLAG</code><br />Produce more verbose output.</dd>
-<dt><code>--threads</code></dt><dd><code>UINT</code><br />Number of threads to use for calculations. If not set, we guess a reasonable number of threads, by looking at the environmental variables (1) <code>OMP_NUM_THREADS</code> (OpenMP) and (2) <code>SLURM_CPUS_PER_TASK</code> (slurm), as well as (3) the hardware concurrency, taking hyperthreads into account, in the given order of precedence.</dd>
+<dt><code>--threads</code></dt><dd><code>UINT</code><br />Number of threads to use for calculations. If not set, we guess a reasonable number of threads, by looking at the environmental variables (1) <code>OMP_NUM_THREADS</code> (OpenMP) and (2) <code>SLURM_CPUS_PER_TASK</code> (slurm), as well as (3) the hardware concurrency (number of CPU cores), taking hyperthreads into account, in the given order of precedence.</dd>
 <dt><code>--log-file</code></dt><dd><code>TEXT</code><br />Write all output to a log file, in addition to standard output to the terminal.</dd>
 </dl>
 

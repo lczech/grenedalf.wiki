@@ -1,8 +1,25 @@
+<table border="0">
+<tr>
+<td width="441" valign="top">
+
 **Synopsis:** Show the license of grenedalf.
 
 **Usage:** `grenedalf license [options]`
 
-Documentation for grenedalf v0.5.2
+Documentation for grenedalf v0.6.0
+
+</td>
+<td width="441" valign="top">
+
+**Table of contents:**
+
+  * [Description](#description)
+  * [Options](#options)
+      * [Options](#options)
+
+</td>
+</tr>
+</table>
 
 # Description
 
