@@ -18,7 +18,7 @@ As of now, with these region filters, we still have to read through the whole in
 
 # Masking filters
 
-For some algorithms and statistics, a mask file can be provided to determine which positions (loci) to use in the computation. For instance, this can be used to provide the filtering results of an external tool, instead of using the internal filters that we provide here. The mask then indicates positions that are valid to use for the computation, versus those that are marked as "missing" (or "not valid"). This can be used to overwrite which positions are considered for the statistics computation. For instance, a position with missing data in the input, but that is marked as not masked out, will still be considered as valid for the computation (depending on the [window averaging policy](../wiki/Windowing#window-averaging-policy)).
+For some algorithms and statistics, mask files can be provided to determine which positions (loci) to use in the computation. For instance, this can be used to provide the filtering results of an external tool, instead of using the internal filters that we provide here. The mask then indicates positions that are valid to use for the computation, versus those that are marked as "missing" (or "not valid"). This can be used to overwrite which positions are considered for the statistics computation. For instance, a position with missing data in the input, but that is marked as not masked out, will still be considered as valid for the computation (depending on the [window averaging policy](../wiki/Windowing#window-averaging-policy)).
 
 As mentioned above, this conceptually differs from a region filter: In the region filters above, we completely remove any filtered positions from the data stream. With a mask however, we simply tag them as being masked or not, so that the downstream algorithms can take this information into account. This makes for instance a difference for certain [window averaging policies](../wiki/Windowing#window-averaging-policy): Positions that are specifically marked as not masked will contribute as "valid" positions to the denominator when computing window averages of estimators.
 
@@ -41,6 +41,8 @@ The format for the FASTA-like mask file is identical to the one used by vcftools
     2222211111000...
 
 Here, the first 5 positions of the start of chromosome 1 are marked as valid (not masked), whereas positions 6 onward are tagged as being masked. Similarly, the first 10 positions in chromosome 2 are being masked out. Using the minimum threshold and invert options allows further flexibility for the masking.
+
+These masks can either be specified for the total, where the mask is used for all samples, or as a list of masks per sample. In the latter case, a simple tabular list file is excepted that maps each sample name to a file path of the mask for that sample, using the above types of file formats.
 
 # Numerical filters
 
