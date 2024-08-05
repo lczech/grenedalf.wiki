@@ -8,7 +8,7 @@ We also made grenedalf available on [bioconda](https://anaconda.org/bioconda/gre
 
 For instance, using [micromamba](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html), use:
 
-    micromamba env create -c conda-forge -n grenedalf grenedalf
+    micromamba env create -c conda-forge -c bioconda -n grenedalf grenedalf
 
 to create an environment from which grenedalf can be run.
 
