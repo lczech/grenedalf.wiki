@@ -6,6 +6,12 @@ We recommend to first try the pre-compiled binaries of the latest [Release](http
 
 We also made grenedalf available on [bioconda](https://anaconda.org/bioconda/grenedalf). At the time of writing, this only works for Linux systems though.
 
+For instance, using [micromamba](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html), use:
+
+    micromamba env create -c conda-forge -n grenedalf grenedalf
+
+to create an environment from which grenedalf can be run.
+
 # Build from source
 
 If the above binaries do not work, or if you want to guarantee maximum performance, grenedalf can be build from source as follows. All of the below is a pretty standard workflow that should hopefully work on Mac or Linux system (including computer clusters).
