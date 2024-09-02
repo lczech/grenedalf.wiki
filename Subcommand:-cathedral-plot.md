@@ -137,5 +137,5 @@ When using this method, please do not forget to cite
 
 > Lucas Czech, Jeffrey Spence, Moises Exposito-Alonso.
 > **grenedalf: population genetic statistics for the next generation of pool sequencing.**
-> *arXiv*, 2023.
-> doi:[10.48550/arXiv.2306.11622](https://doi.org/10.48550/arXiv.2306.11622)
+> *Bioinformatics*, vol. 40, no. 8, 2024.
+> doi:[10.1093/bioinformatics/btae508](https://doi.org/10.1093/bioinformatics/btae508)

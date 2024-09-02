@@ -55,7 +55,7 @@ We compute three common estimators that correct for these noises:
   * Theta Watterson
   * Tajima's D
 
-For details on the statistics and the derivation of the estimators, please refer to our [publication](https://arxiv.org/abs/2306.11622) and in particular our [equations document](https://github.com/lczech/pool-seq-pop-gen-stats).
+For details on the statistics and the derivation of the estimators, please refer to our [publication](https://doi.org/10.1093/bioinformatics/btae508) and in particular our [equations document](https://github.com/lczech/pool-seq-pop-gen-stats).
 
 As described there, we recommend to be careful when numerically interpreting Tajima's D for Pool seq data, as the estimator is not well suited to work well with the noises introduced by the nested sampling process.
 
@@ -263,8 +263,8 @@ When using this method, please do not forget to cite
 
 > Lucas Czech, Jeffrey Spence, Moises Exposito-Alonso.
 > **grenedalf: population genetic statistics for the next generation of pool sequencing.**
-> *arXiv*, 2023.
-> doi:[10.48550/arXiv.2306.11622](https://doi.org/10.48550/arXiv.2306.11622)
+> *Bioinformatics*, vol. 40, no. 8, 2024.
+> doi:[10.1093/bioinformatics/btae508](https://doi.org/10.1093/bioinformatics/btae508)
 
 > Robert Kofler, Pablo Orozco-terWengel, Nicola De Maio, Ram Vinay Pandey, Viola Nolte, Andreas Futschik, Carolin Kosiol, Christian Schlötterer.
 > **PoPoolation: A Toolbox for Population Genetic Analysis of Next Generation Sequencing Data from Pooled Individuals.**
