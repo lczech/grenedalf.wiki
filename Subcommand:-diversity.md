@@ -13,7 +13,7 @@
   * `--window-average-policy`
   * `--pool-sizes`
 
-Documentation for grenedalf v0.6.0
+Documentation for grenedalf v0.6.2
 
 </td>
 <td width="441" valign="top">
