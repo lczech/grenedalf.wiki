@@ -31,7 +31,9 @@ This simply treats each position of the input as a "window" of size 1. This is h
 
 ## Region windows
 
-This is the most flexible approach, where the user defines the windows via some file, typically containing one window per line (chromosome and start and end position of the window). These regions can be nested or overlapping as needed. The statistics are then computed for each such defined region, which for instance can be genes, LD-blocks, etc, depending on the analysis needs. With this approach, any a-typical use case that is not covered by the other window approaches can be achieved.
+This is the most flexible approach, where the user defines the windows via some file, typically containing one window per line (chromosome and start and end position of the window). These regions can be nested or overlapping as needed. With this approach, any a-typical use case that is not covered by the other window approaches can be achieved.
+
+The statistics are then computed for each such defined region, which for instance can be genes, LD-blocks, etc, depending on the analysis needs. This can also be used to define fixed windows of numbers of SNPs, similar to the above `queue` window, when not all samples are analyzed at the same time. In such cases, adding a new sample might introduce new variant positions, hence changing the boundaries of the queue SNP window. This would make downstream analyses difficult, as (in the extreme case) any pair of samples might need different window boundaries (different intervals) to contain, say, 100 SNPs per window. Using a pre-defined list of windows with this option here can thus help to avoid these issues. To this end, windows can for instance be defined so that they each contain a desired number of SNPs across all samples.
 
 ## Chromosomes and Genome
 
