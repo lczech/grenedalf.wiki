@@ -11,7 +11,7 @@
   * `--window-type`
   * `--method`
 
-Documentation for grenedalf v0.6.2
+Documentation for grenedalf v0.6.3
 
 </td>
 <td width="441" valign="top">
